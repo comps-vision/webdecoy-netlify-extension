@@ -277,10 +277,9 @@ function matchAgent(ua) {
   return null;
 }
 var GENERIC_BOT = /(?:bot|crawler|spider)(?:[/\s);,]|$)/i;
-var CRAWLER_PATHS = /^\/(?:robots\.txt|sitemap[\w.-]*\.xml|sitemaps?\/)/i;
 var CLAIMS_CHROMIUM = /(?:chrome|chromium|edg)\//i;
 var IOS_WRAPPER = /(?:crios|edgios|fxios)\//i;
-function classify(request, url) {
+function classify(request, url, observation) {
   const flags = [];
   const h = request.headers;
   const rawUA = h.get("user-agent") ?? "";
@@ -299,8 +298,8 @@ function classify(request, url) {
   if (agent?.kind === "tool") {
     flags.push("http_client_ua");
   }
-  if (CRAWLER_PATHS.test(url.pathname)) {
-    flags.push("crawler_path");
+  if (observation) {
+    flags.push(observation);
   }
   if (url.protocol === "https:" && CLAIMS_CHROMIUM.test(ua) && !IOS_WRAPPER.test(ua) && !h.get("sec-ch-ua")) {
     flags.push("missing_client_hints");
@@ -323,9 +322,19 @@ function claimsCrawler(rawUA) {
 }
 var STATIC_ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mp3|pdf|txt|json|xml)$/i;
 var STATIC_PREFIX = /^\/(?:_next\/static\/|_astro\/|assets\/|static\/|\.netlify\/)/;
-function isStaticAsset(pathname) {
-  if (CRAWLER_PATHS.test(pathname)) return false;
+function isStaticAsset(pathname, observation) {
+  if (observation) return false;
   return STATIC_ASSET.test(pathname) || STATIC_PREFIX.test(pathname);
+}
+
+// ../clearance-worker/src/path-signals.generated.ts
+var CRAWLER_CONTROL = new RegExp("^/(robots\\.txt|sitemap[a-z0-9_.-]*\\.xml|\\.well-known/ai\\.txt|llms\\.txt|ads\\.txt|app-ads\\.txt|security\\.txt|\\.well-known/security\\.txt)$|^/sitemaps?/([^?#]+\\.xml)?$", "i");
+var SECRET_PROBE = new RegExp("(^|/)(\\.env($|[./?])|\\.git/|\\.svn/|\\.hg/|\\.ssh/|\\.npmrc|\\.pypirc|\\.htpasswd|id_rsa|\\.aws/|\\.config/gcloud/|([a-z0-9._-]*[-_.])?credentials\\.json|([a-z0-9._-]*[-_.])?service[-_]?account\\.json|(gcp|azure)\\.json|([a-z0-9._-]*[-_.])?keys?\\.json|creds\\.json|auth\\.json|claude\\.json|\\.dev\\.vars|\\.docker/config\\.json|\\.continue/config\\.json|wp-config\\.php|bootstrap/cache/config\\.php|database\\.php|settings\\.local\\.py|storage/logs/|secrets?\\.(json|ya?ml))", "i");
+function pathObservation(pathname) {
+  if (!pathname.startsWith("/")) return "";
+  if (SECRET_PROBE.test(pathname)) return "secret_path";
+  if (CRAWLER_CONTROL.test(pathname)) return "crawler_path";
+  return "";
 }
 
 // src/sensor/payload.ts
@@ -2162,7 +2171,7 @@ async function forwardWithVerdict(request, context, verdict) {
 }
 
 // src/sensor/build.ts
-var BUILD = "netlify-53b5dbbfd129";
+var BUILD = "netlify-1dd7c39ff330";
 
 // src/sensor/entry.ts
 var DEFAULT_INGEST = "https://in.webdecoy.com";
@@ -2195,8 +2204,9 @@ function makeHandler(getEnv, fetcher = fetch) {
       env = readEnv(getEnv);
       if (!env) return void 0;
       const url = new URL(request.url);
-      if (!isStaticAsset(url.pathname)) {
-        const verdict = classify(request, url);
+      const observation = pathObservation(url.pathname);
+      if (!isStaticAsset(url.pathname, observation)) {
+        const verdict = classify(request, url, observation);
         if (verdict.send) {
           const payload = buildPayload(request, url, env.siteKey, env.scannerId, context, verdict);
           const beacon = sendBeacon(env, payload, fetcher);
