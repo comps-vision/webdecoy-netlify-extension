@@ -39,6 +39,8 @@ var AGENTS = [
   ["kimibot", "KimiBot", "kimibot", "crawler"],
   ["moonshotbot", "MoonshotBot", "moonshotbot", "crawler"],
   ["chatglm-spider", "ChatGLM-Spider", "chatglm-spider", "crawler"],
+  ["generalretrievalbot", "GeneralRetrievalBot", "generalretrievalbot", "crawler"],
+  ["andi-searchbot", "Andi-SearchBot", "andi-searchbot", "crawler"],
   ["talarionsearchbot", "TalarionSearchBot", "talarionsearchbot", "crawler"],
   ["unfragilebot", "UnfragileBot", "unfragilebot", "crawler"],
   ["aranet-searchbot", "Aranet-SearchBot", "aranet-searchbot", "crawler"],
@@ -77,6 +79,9 @@ var AGENTS = [
   ["manus-user", "Manus-User", "manus-user", "crawler"],
   ["multion", "MultiOn", "multion", "crawler"],
   ["opencode-user", "OpenCode-User", "opencode-user", "crawler"],
+  ["jambot", "Jambot", "jambot", "crawler"],
+  ["fyndbot", "fyndbot", "fyndbot", "crawler"],
+  ["pexelsbot", "PexelsBot", "pexelsbot", "crawler"],
   ["360spider", "360Spider", "360spider", "crawler"],
   ["cgmsearchbot", "CGMSearchBot", "cgmsearchbot", "crawler"],
   ["iboubot", "IbouBot", "iboubot", "crawler"],
@@ -103,6 +108,10 @@ var AGENTS = [
   ["coccocbot", "Coc Coc", "coccocbot", "crawler"],
   ["yisouspider", "YisouSpider", "yisouspider", "crawler"],
   ["yepbot", "YepBot", "yepbot", "crawler"],
+  ["agentreadyscan", "AgentReadyScan", "agentreadyscan", "crawler"],
+  ["crawlcheck/", "CrawlCheck", "crawlcheck", "crawler"],
+  ["kostobot", "KostoBot", "kostobot", "crawler"],
+  ["keys-so-bot", "keys.so", "keys-so-bot", "crawler"],
   ["crolbot", "CrolBot", "crolbot", "crawler"],
   ["ahrefsbot", "AhrefsBot", "ahrefsbot", "crawler"],
   ["ahrefs", "AhrefsBot", "ahrefsbot", "crawler"],
@@ -131,6 +140,10 @@ var AGENTS = [
   ["seojuice-searchbot", "SEOJuice-SearchBot", "seojuice-searchbot", "crawler"],
   ["trendictionbot", "trendictionbot", "trendictionbot", "crawler"],
   ["hubspot crawler", "HubSpot Crawler", "hubspot-crawler", "crawler"],
+  ["bitsightbot", "BitSightBot", "bitsightbot", "crawler"],
+  ["l9scan", "LeakIX", "leakix", "crawler"],
+  ["modatscanner", "ModatScanner", "modatscanner", "crawler"],
+  ["umaibot", "UmaiBot", "umaibot", "crawler"],
   ["artex-enrich/", "ARTEX", "artex", "tool"],
   ["nessus", "Nessus", "nessus", "crawler"],
   ["qualys", "Qualys", "qualys", "crawler"],
@@ -185,6 +198,8 @@ var AGENTS = [
   ["wayback", "Wayback Machine", "wayback", "crawler"],
   ["heritrix", "Heritrix", "heritrix", "crawler"],
   ["brozzler", "Brozzler", "brozzler", "crawler"],
+  ["findfiles.net-linkchecker", "FindFiles.net LinkChecker", "findfiles-linkchecker", "crawler"],
+  ["hstspreload-bot", "hstspreload-bot", "hstspreload-bot", "crawler"],
   ["facebookexternalhit", "Facebook", "facebookexternalhit", "crawler"],
   ["facebot", "Facebot", "facebot", "crawler"],
   ["twitterbot", "Twitterbot", "twitterbot", "crawler"],
@@ -209,6 +224,7 @@ var AGENTS = [
   ["libwww-perl", "libwww-perl", "libwww-perl", "tool"],
   ["lwp-", "LWP", "lwp", "tool"],
   ["httrack", "HTTrack", "httrack", "tool"],
+  ["truetierbot", "TrueTierBot", "truetierbot", "crawler"],
   ["webdecoybot", "WebDecoyBot", "webdecoybot", "crawler"],
   ["uptimerobot", "UptimeRobot", "uptimerobot", "crawler"],
   ["pingdom", "Pingdom", "pingdom", "crawler"],
@@ -223,6 +239,9 @@ var AGENTS = [
   ["gtmetrix", "GTmetrix", "gtmetrix", "crawler"],
   ["chrome-lighthouse", "Lighthouse", "chrome-lighthouse", "crawler"],
   ["google page speed", "Lighthouse", "chrome-lighthouse", "crawler"],
+  ["andifeedbot", "AndiFeedBot", "andifeedbot", "crawler"],
+  ["librarianbot", "LibrarianBot", "librarianbot", "crawler"],
+  ["oursignal/", "oursignal", "oursignal", "crawler"],
   ["feedly", "Feedly", "feedly", "crawler"],
   ["livelapbot", "LivelapBot", "livelapbot", "crawler"],
   ["feedfetcher", "Feedfetcher-Google", "feedfetcher-google", "crawler"],
@@ -233,6 +252,12 @@ var AGENTS = [
   ["miniflux", "Miniflux", "miniflux", "crawler"],
   ["freshrss", "FreshRSS", "freshrss", "crawler"],
   ["commafeed", "CommaFeed", "commafeed", "crawler"],
+  ["tphotobot", "tphotobot", "tphotobot", "crawler"],
+  ["bangobot", "BangoBot", "bangobot", "crawler"],
+  ["kamatabot", "KamataBot", "kamatabot", "crawler"],
+  ["boehmbot", "BoehmBot", "boehmbot", "crawler"],
+  ["pipericbot", "PipericBot", "pipericbot", "crawler"],
+  ["pandalytics", "Pandalytics", "pandalytics", "crawler"],
   ["spiderling", "SpiderLing", "spiderling", "crawler"],
   ["sketchengine", "SpiderLing", "spiderling", "crawler"],
   ["netapi/", "NetAPI Bot", "netapi", "crawler"],
@@ -253,6 +278,7 @@ var AGENTS = [
   ["apify", "Apify", "apify", "crawler"],
   ["crawlbase", "Crawlbase", "crawlbase", "crawler"],
   ["webscrapingapi", "WebScrapingAPI", "webscrapingapi", "crawler"],
+  ["andi-user", "Andi-User", "andi-user", "crawler"],
   ["chatgpt-user", "ChatGPT-User", "chatgpt-user", "crawler"],
   ["perplexity-user", "Perplexity-User", "perplexity-user", "crawler"],
   ["mistralai-user", "MistralAI-User", "mistralai-user", "crawler"],
@@ -1059,32 +1085,33 @@ async function evaluate(request, config2, platform) {
     behavior: actual.pass ? behavior : "",
     crawlerBehavior: found.crawler?.behavior ?? "",
     referral: navigationReferral(request, new URL(request.url)),
-    outsideReach: found.outsideReach ?? ""
+    outsideReach: found.outsideReach ?? "",
+    credentialUsed: found.credentialUsed ?? ""
   };
 }
 async function gate(request, config2, platform, covered, excepted) {
   const presented = await machineCredential(request, config2, platform);
   if (presented.grants) {
-    return { pass: true, label: "machine" };
+    return { pass: true, label: "machine", credentialUsed: presented.id };
   }
   const rest = await gateChecks(request, config2, platform, covered, excepted);
   return presented.outsideReach ? { ...rest, outsideReach: presented.outsideReach } : rest;
 }
 async function machineCredential(request, config2, platform) {
   const serviceToken = request.headers.get(SERVICE_TOKEN_HEADER);
-  if (!serviceToken) return { grants: false, outsideReach: "" };
+  if (!serviceToken) return { grants: false, id: "", outsideReach: "" };
   const claims = await verifyToken(serviceToken, config2.keys, platform.siteKey);
-  if (!claims || claims.typ !== "machine" || !claims.sub) return { grants: false, outsideReach: "" };
+  if (!claims || claims.typ !== "machine" || !claims.sub) return { grants: false, id: "", outsideReach: "" };
   if (config2.active_credentials.includes(claims.sub)) {
-    return { grants: true, outsideReach: "" };
+    return { grants: true, id: claims.sub, outsideReach: "" };
   }
   const restricted = (config2.restricted_credentials ?? []).find((c) => c && c.id === claims.sub);
-  if (!restricted) return { grants: false, outsideReach: "" };
+  if (!restricted) return { grants: false, id: "", outsideReach: "" };
   const path = new URL(request.url).pathname;
   if (credentialGrants(restricted.here, restricted.paths, path)) {
-    return { grants: true, outsideReach: "" };
+    return { grants: true, id: claims.sub, outsideReach: "" };
   }
-  return { grants: false, outsideReach: claims.sub };
+  return { grants: false, id: "", outsideReach: claims.sub };
 }
 async function gateChecks(request, config2, platform, covered, excepted) {
   const botCategory = await platform.verifiedBotCategory(request, covered) || "";
@@ -1748,7 +1775,8 @@ var VALIDATOR_CAPABILITIES = [
   "credential_reach",
   "route_refusals",
   "crawler_behavior",
-  "ai_referrals"
+  "ai_referrals",
+  "credential_usage"
 ];
 
 // ../clearance-worker/src/telemetry.ts
@@ -1769,6 +1797,14 @@ var pendingWindows = /* @__PURE__ */ new Map();
 function windowKey(bucketStart, mode, host) {
   return `${bucketStart}|${mode}|${host}`;
 }
+function credentialTally(win, id) {
+  let tally = win.credentials.get(id);
+  if (!tally) {
+    tally = { outsideReach: 0, used: 0 };
+    win.credentials.set(id, tally);
+  }
+  return tally;
+}
 function recordVerdict(verdict, host, reporter, ctx, now = Date.now()) {
   try {
     const label = verdict?.label ?? "";
@@ -1778,6 +1814,7 @@ function recordVerdict(verdict, host, reporter, ctx, now = Date.now()) {
     const behavior = verdict?.behavior ?? "";
     const crawlerBehavior = verdict?.crawlerBehavior ?? "";
     const outsideReach = verdict?.outsideReach ?? "";
+    const credentialUsed = verdict?.credentialUsed ?? "";
     if (!label || !reporter || !reporter.siteKey || !reporter.apiBase) return;
     const site = normalizeHost(host);
     if (!site) return;
@@ -1843,7 +1880,10 @@ ${who}`;
       }
     }
     if (typeof outsideReach === "string" && outsideReach) {
-      win.credentials.set(outsideReach, (win.credentials.get(outsideReach) ?? 0) + 1);
+      credentialTally(win, outsideReach).outsideReach++;
+    }
+    if (typeof credentialUsed === "string" && credentialUsed) {
+      credentialTally(win, credentialUsed).used++;
     }
     const referral = verdict?.referral;
     if (referral && typeof referral.platform === "string" && referral.platform && typeof referral.path === "string") {
@@ -1927,7 +1967,9 @@ function flush(win, reporter, ctx) {
     }
     if (win.credentials.size > 0) {
       const presentations = [];
-      for (const [id, count] of win.credentials) presentations.push({ credential_id: id, outside_reach: count });
+      for (const [id, tally] of win.credentials) {
+        presentations.push({ credential_id: id, outside_reach: tally.outsideReach, used: tally.used });
+      }
       report.credential_presentations = presentations;
     }
     if (win.referrals.size > 0) {
@@ -1992,7 +2034,8 @@ var NETLIFY_VALIDATOR_CAPABILITIES = [
   "credential_reach",
   "bot_verification_rdns",
   "crawler_behavior",
-  "ai_referrals"
+  "ai_referrals",
+  "credential_usage"
 ];
 
 // ../clearance-lambda/src/verified-bots.ts
@@ -2171,7 +2214,7 @@ async function forwardWithVerdict(request, context, verdict) {
 }
 
 // src/sensor/build.ts
-var BUILD = "netlify-1dd7c39ff330";
+var BUILD = "netlify-c9f12ee6b234";
 
 // src/sensor/entry.ts
 var DEFAULT_INGEST = "https://in.webdecoy.com";

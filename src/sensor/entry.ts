@@ -1,5 +1,6 @@
 import type { NetlifyContext } from './netlify';
 import { classify, isStaticAsset } from './classify';
+import { pathObservation } from '../../../clearance-worker/src/path-signals.generated';
 import { buildPayload } from './payload';
 import { runGate } from './gate';
 import { BUILD } from './build';
@@ -86,8 +87,9 @@ export function makeHandler(
       env = readEnv(getEnv);
       if (!env) return undefined;
       const url = new URL(request.url);
-      if (!isStaticAsset(url.pathname)) {
-        const verdict = classify(request, url);
+      const observation = pathObservation(url.pathname);
+      if (!isStaticAsset(url.pathname, observation)) {
+        const verdict = classify(request, url, observation);
         if (verdict.send) {
           const payload = buildPayload(request, url, env.siteKey, env.scannerId, context, verdict);
           const beacon = sendBeacon(env, payload, fetcher);

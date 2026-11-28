@@ -332,7 +332,7 @@ describe('a site that opted in', () => {
     expect((granted as Response).status).toBe(200);
     expect(refused.status).toBe(403);
     const report = JSON.parse(bodies.find((b) => b.includes(site)) ?? '{}');
-    expect(report.credential_presentations).toEqual([{ credential_id: 'cred-reports', outside_reach: 1 }]);
+    expect(report.credential_presentations).toEqual([{ credential_id: 'cred-reports', outside_reach: 1, used: 1 }]);
     expect(report.counts).toEqual({ machine: 1, missing: 1 });
   });
 });

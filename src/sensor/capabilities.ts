@@ -25,4 +25,5 @@ export const NETLIFY_VALIDATOR_CAPABILITIES: readonly string[] = [
   'bot_verification_rdns',
   'crawler_behavior',
   'ai_referrals',
+  'credential_usage',
 ];

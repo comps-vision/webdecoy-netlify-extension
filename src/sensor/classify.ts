@@ -1,4 +1,5 @@
 import { AGENTS, type AgentKind } from './agents.generated';
+import type { PathObservation } from '../../../clearance-worker/src/path-signals.generated';
 
 /**
  * What a request looks like, from its headers and path alone (#996).
@@ -26,14 +27,11 @@ export function matchAgent(ua: string): { name: string; id: string; kind: AgentK
 // means "Googlebot/2.1" matches and "CUBOT_NOTE_20" does not.
 const GENERIC_BOT = /(?:bot|crawler|spider)(?:[/\s);,]|$)/i;
 
-/** Paths essentially only crawlers request. */
-const CRAWLER_PATHS = /^\/(?:robots\.txt|sitemap[\w.-]*\.xml|sitemaps?\/)/i;
-
 /** Chromium-family UA that should therefore be sending client hints. */
 const CLAIMS_CHROMIUM = /(?:chrome|chromium|edg)\//i;
 const IOS_WRAPPER = /(?:crios|edgios|fxios)\//i;
 
-export function classify(request: Request, url: URL): SensorVerdict {
+export function classify(request: Request, url: URL, observation: PathObservation): SensorVerdict {
   const flags: string[] = [];
   const h = request.headers;
   const rawUA = h.get('user-agent') ?? '';
@@ -56,8 +54,8 @@ export function classify(request: Request, url: URL): SensorVerdict {
   if (agent?.kind === 'tool') {
     flags.push('http_client_ua');
   }
-  if (CRAWLER_PATHS.test(url.pathname)) {
-    flags.push('crawler_path');
+  if (observation) {
+    flags.push(observation);
   }
   if (url.protocol === 'https:' && CLAIMS_CHROMIUM.test(ua) && !IOS_WRAPPER.test(ua) && !h.get('sec-ch-ua')) {
     flags.push('missing_client_hints');
@@ -88,11 +86,11 @@ export function claimsCrawler(rawUA: string): boolean {
   return agent?.kind === 'crawler' || (!agent && GENERIC_BOT.test(rawUA));
 }
 
-/** Static assets are never reported: a page load would otherwise become forty beacons. */
+/** Ordinary static assets are skipped to keep reporting volume bounded. */
 const STATIC_ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mp3|pdf|txt|json|xml)$/i;
 const STATIC_PREFIX = /^\/(?:_next\/static\/|_astro\/|assets\/|static\/|\.netlify\/)/;
 
-export function isStaticAsset(pathname: string): boolean {
-  if (CRAWLER_PATHS.test(pathname)) return false; // robots.txt and sitemaps are the signal
+export function isStaticAsset(pathname: string, observation: PathObservation): boolean {
+  if (observation) return false;
   return STATIC_ASSET.test(pathname) || STATIC_PREFIX.test(pathname);
 }

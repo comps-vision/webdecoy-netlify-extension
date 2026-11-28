@@ -1,10 +1,19 @@
 import { describe, expect, it, vi } from 'vitest';
-import { classify, isStaticAsset } from '../src/sensor/classify';
+import { classify as classifyReport, isStaticAsset as isOrdinaryAsset } from '../src/sensor/classify';
+import { pathObservation } from '../../clearance-worker/src/path-signals.generated';
 import { buildPayload, clientSignals, SOURCE } from '../src/sensor/payload';
 import { makeHandler, readEnv, config } from '../src/sensor/entry';
 import type { NetlifyContext } from '../src/sensor/netlify';
 
 const BROWSER_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36';
+
+function classify(request: Request, url: URL) {
+  return classifyReport(request, url, pathObservation(url.pathname));
+}
+
+function isStaticAsset(pathname: string) {
+  return isOrdinaryAsset(pathname, pathObservation(pathname));
+}
 
 function req(path: string, headers: Record<string, string> = {}, method = 'GET'): Request {
   return new Request(`https://blog.example.com${path}`, { method, headers });
