@@ -2,6 +2,8 @@
 // Source: edge/netlify-extension/src/sensor. Rebuild with `npm run build:bundle`.
 // src/sensor/agents.generated.ts
 var AGENTS = [
+  ["prompsitcrawler", "PrompsitCrawler", "prompsitcrawler", "crawler"],
+  ["trainingdatafoundationbot", "TrainingDataFoundationBot", "trainingdatafoundationbot", "crawler"],
   ["hunyuan/", "Hunyuan", "hunyuan", "crawler"],
   ["speridlabsresearchcrawler", "SperidLabsResearchCrawler", "speridlabsresearchcrawler", "crawler"],
   ["abliterantbot", "AbliterantBot", "abliterantbot", "crawler"],
@@ -44,6 +46,14 @@ var AGENTS = [
   ["sbintuitionsbot", "SBIntuitionsBot", "sbintuitionsbot", "crawler"],
   ["clueweb-crawler", "ClueWeb-Crawler", "clueweb-crawler", "crawler"],
   ["icc-crawler", "ICC-Crawler", "icc-crawler", "crawler"],
+  ["dulenobot", "dulenobot", "dulenobot", "crawler"],
+  ["secureaibot", "SecureAIBot", "secureaibot", "crawler"],
+  ["eurekasearchbot", "EurekaSearchBot", "eurekasearchbot", "crawler"],
+  ["borderxbot", "BorderxBot", "borderxbot", "crawler"],
+  ["qualifiedbot", "QualifiedBot", "qualifiedbot", "crawler"],
+  ["navubot", "NavuBot", "navubot", "crawler"],
+  ["karlacrawler", "KarlaCrawler", "karlacrawler", "crawler"],
+  ["chathivecrawler", "ChathiveCrawler", "chathivecrawler", "crawler"],
   ["generalretrievalbot", "GeneralRetrievalBot", "generalretrievalbot", "crawler"],
   ["andi-searchbot", "Andi-SearchBot", "andi-searchbot", "crawler"],
   ["talarionsearchbot", "TalarionSearchBot", "talarionsearchbot", "crawler"],
@@ -88,6 +98,8 @@ var AGENTS = [
   ["anomura/", "Anomura", "anomura", "crawler"],
   ["channel3bot", "Channel3Bot", "channel3bot", "crawler"],
   ["proratainc", "ProRata", "prorata", "crawler"],
+  ["devin/", "Devin", "devin", "crawler"],
+  ["echoboxbot", "EchoboxBot", "echoboxbot", "crawler"],
   ["operator", "Operator", "operator", "crawler"],
   ["claude-user", "Claude-User", "claude-user", "crawler"],
   ["claude-code/", "Claude-User", "claude-user", "crawler"],
@@ -120,6 +132,18 @@ var AGENTS = [
   ["opencode-smartfetch", "opencode-smartfetch", "opencode-smartfetch", "crawler"],
   ["deepseek-harness", "deepseek-harness", "deepseek-harness", "crawler"],
   ["agentdrivesagent/", "AgentDrivesAgent", "agentdrivesagent", "crawler"],
+  ["bertinabot", "BertinaBot", "bertinabot", "crawler"],
+  ["aprycobot", "AprycoBot", "aprycobot", "crawler"],
+  ["seekportbot", "SeekportBot", "seekportbot", "crawler"],
+  ["search.marginalia.nu", "Marginalia Search", "marginalia", "crawler"],
+  ["freespokecrawler", "FreespokeCrawler", "freespokecrawler", "crawler"],
+  ["algolia crawler", "Algolia Crawler", "algolia-crawler", "crawler"],
+  ["coveobot", "Coveobot", "coveobot", "crawler"],
+  ["addsearchbot", "AddSearchBot", "addsearchbot", "crawler"],
+  ["epochal-search", "Epochal-Search", "epochal-search", "crawler"],
+  ["mwmbl-crawler", "Mwmbl", "mwmbl-crawler", "crawler"],
+  ["t2bot/", "T2Bot", "t2bot", "crawler"],
+  ["loadedbot", "LoadedBot", "loadedbot", "crawler"],
   ["jambot", "Jambot", "jambot", "crawler"],
   ["fyndbot", "fyndbot", "fyndbot", "crawler"],
   ["pexelsbot", "PexelsBot", "pexelsbot", "crawler"],
@@ -164,6 +188,14 @@ var AGENTS = [
   ["officestorebot", "officestorebot", "officestorebot", "crawler"],
   ["semanticscholarbot", "SemanticScholarBot", "semanticscholarbot", "crawler"],
   ["ntentbot", "NTENTbot", "ntentbot", "crawler"],
+  ["hypefactors.com", "Buck", "buck", "crawler"],
+  ["vercatus/", "Vercatus", "vercatus", "crawler"],
+  ["blexbot", "BLEXBot", "blexbot", "crawler"],
+  ["seobilitybot", "SeobilityBot", "seobilitybot", "crawler"],
+  ["sitecheck-sitecrawl", "Siteimprove", "siteimprove", "crawler"],
+  ["screpy", "ScrepyBot", "screpybot", "crawler"],
+  ["clearscopebot", "Clearscopebot", "clearscopebot", "crawler"],
+  ["sitedecaybot", "SiteDecayBot", "sitedecaybot", "crawler"],
   ["agentreadyscan", "AgentReadyScan", "agentreadyscan", "crawler"],
   ["crawlcheck/", "CrawlCheck", "crawlcheck", "crawler"],
   ["kostobot", "KostoBot", "kostobot", "crawler"],
@@ -205,6 +237,9 @@ var AGENTS = [
   ["searchatlas", "Search Atlas", "searchatlas", "crawler"],
   ["yextbot", "YextBot", "yextbot", "crawler"],
   ["accessiblewebbot", "AccessibleWebBot", "accessiblewebbot", "crawler"],
+  ["iisec.ac.jp", "IISEC research scanner", "iisec", "crawler"],
+  ["merchantsecurityscanner", "MerchantSecurityScanner", "merchantsecurityscanner", "crawler"],
+  ["tldwpbot", "TLDWPBot", "tldwpbot", "crawler"],
   ["bitsightbot", "BitSightBot", "bitsightbot", "crawler"],
   ["l9scan", "LeakIX", "leakix", "crawler"],
   ["modatscanner", "ModatScanner", "modatscanner", "crawler"],
@@ -265,11 +300,21 @@ var AGENTS = [
   ["splash", "Splash", "splash", "tool"],
   ["browserless", "Browserless", "browserless", "tool"],
   ["browserbase", "Browserbase", "browserbase", "tool"],
+  ["bnf.fr_bot", "BnF", "bnf-bot", "crawler"],
+  ["loc.gov/programs/web-archiving", "Library of Congress", "loc-web-archiving", "crawler"],
   ["ia_archiver", "Internet Archive", "ia-archiver", "crawler"],
   ["archive.org_bot", "Archive.org", "archive-org-bot", "crawler"],
   ["wayback", "Wayback Machine", "wayback", "crawler"],
   ["heritrix", "Heritrix", "heritrix", "crawler"],
   ["brozzler", "Brozzler", "brozzler", "crawler"],
+  ["qcbot/", "QUIC.cloud Bot", "qcbot", "crawler"],
+  ["akkoma ", "Akkoma", "akkoma", "crawler"],
+  ["arenaunfurlbot", "ArenaUnfurlBot", "arenaunfurlbot", "crawler"],
+  ["ezoicbot", "EzoicBot", "ezoicbot", "crawler"],
+  ["curlshipbot", "CurlShipBot", "curlshipbot", "crawler"],
+  ["criteobot", "CriteoBot", "criteobot", "crawler"],
+  ["taboolabot", "Taboolabot", "taboolabot", "crawler"],
+  ["opengraph.io", "OpenGraph.io", "opengraph-io", "crawler"],
   ["findfiles.net-linkchecker", "FindFiles.net LinkChecker", "findfiles-linkchecker", "crawler"],
   ["findfiles.net/", "FindFiles.net", "findfiles-bot", "crawler"],
   ["findfiles.net-faviconfetcher", "FindFiles.net", "findfiles-bot", "crawler"],
@@ -333,6 +378,10 @@ var AGENTS = [
   ["libwww-perl", "libwww-perl", "libwww-perl", "tool"],
   ["lwp-", "LWP", "lwp", "tool"],
   ["httrack", "HTTrack", "httrack", "tool"],
+  ["wellknownbot", "WellknownBot", "wellknownbot", "crawler"],
+  ["sealkeeperbot", "SealKeeperBot", "sealkeeperbot", "crawler"],
+  ["webdecoysitehealth", "WebDecoySiteHealth", "webdecoysitehealth", "crawler"],
+  ["solvedearthlivenessbot", "SolvedEarthLivenessBot", "solvedearthlivenessbot", "crawler"],
   ["truetierbot", "TrueTierBot", "truetierbot", "crawler"],
   ["webdecoybot", "WebDecoyBot", "webdecoybot", "crawler"],
   ["uptimerobot", "UptimeRobot", "uptimerobot", "crawler"],
@@ -359,6 +408,7 @@ var AGENTS = [
   ["abevalbot", "ABEvalBot", "abevalbot", "crawler"],
   ["hanaleibot", "HanaleiBot", "hanaleibot", "crawler"],
   ["pomothy-bot", "Pomothy-Bot", "pomothy-bot", "crawler"],
+  ["openbeatbot", "OpenBeatBot", "openbeatbot", "crawler"],
   ["andifeedbot", "AndiFeedBot", "andifeedbot", "crawler"],
   ["librarianbot", "LibrarianBot", "librarianbot", "crawler"],
   ["oursignal/", "oursignal", "oursignal", "crawler"],
@@ -378,6 +428,20 @@ var AGENTS = [
   ["rssbot/", "RSSBot", "rssbot", "crawler"],
   ["hatena", "Hatena", "hatena", "crawler"],
   ["newsai/", "newsai", "newsai", "crawler"],
+  ["kaupr/", "Kaupr", "kaupr", "crawler"],
+  ["stratadb-bot", "StrataDB-Bot", "stratadb-bot", "crawler"],
+  ["quantcastbot", "Quantcastbot", "quantcastbot", "crawler"],
+  ["chainofsalebot", "chainofsalebot", "chainofsalebot", "crawler"],
+  ["stackscopebot", "StackScopeBot", "stackscopebot", "crawler"],
+  ["ousanbot", "OusanBot", "ousanbot", "crawler"],
+  ["techleadsbot", "TechLeadsBot", "techleadsbot", "crawler"],
+  ["hiddentiesresearchbot", "HiddenTiesResearchBot", "hiddentiesresearchbot", "crawler"],
+  ["trustedbypeople", "TrustedByPeople.com Bot", "trustedbypeoplebot", "crawler"],
+  ["launchmicbot", "LaunchMicBot", "launchmicbot", "crawler"],
+  ["uncoveredlistbot", "UncoveredListBot", "uncoveredlistbot", "crawler"],
+  ["zoominfobot", "ZoominfoBot", "zoominfobot", "crawler"],
+  ["solvedearthpricebot", "SolvedEarthPriceBot", "solvedearthpricebot", "crawler"],
+  ["opensourcefinderbot", "OpenSourceFinderBot", "opensourcefinderbot", "crawler"],
   ["tphotobot", "tphotobot", "tphotobot", "crawler"],
   ["bangobot", "BangoBot", "bangobot", "crawler"],
   ["kamatabot", "KamataBot", "kamatabot", "crawler"],
@@ -420,6 +484,8 @@ var AGENTS = [
   ["turnitin", "TurnitinBot", "turnitinbot", "crawler"],
   ["primalbot", "Primalbot", "primalbot", "crawler"],
   ["gluten free crawler", "Gluten Free Crawler", "gluten-free-crawler", "crawler"],
+  ["linkup-user", "Linkup-User", "linkup-user", "crawler"],
+  ["harkbot", "HarkBot", "harkbot", "crawler"],
   ["andi-user", "Andi-User", "andi-user", "crawler"],
   ["chatgpt-user", "ChatGPT-User", "chatgpt-user", "crawler"],
   ["perplexity-user", "Perplexity-User", "perplexity-user", "crawler"],
@@ -985,6 +1051,235 @@ function isAgentCategoryAllowed(category, allow) {
   return false;
 }
 
+// ../clearance-worker/src/poppy.ts
+var SESSION_TYP = "poppy-session+jwt";
+var DELEGATION_TYP = "poppy-delegation+jwt";
+var MAX_DELEGATION_SECONDS = 24 * 60 * 60;
+var IAT_MAX_AGE = 60;
+var CLOCK_SKEW = 30;
+var MAX_HEADER_BYTES = 16 * 1024;
+async function verifyPoppy(request, agents, nowSeconds = Date.now() / 1e3) {
+  return verifyPoppyParts(
+    {
+      method: request.method,
+      url: request.url,
+      session: request.headers.get("poppy-session") ?? "",
+      authorization: request.headers.get("authorization") ?? ""
+    },
+    agents,
+    nowSeconds
+  );
+}
+async function verifyPoppyParts(req, agents, now) {
+  const session = req.session.trim();
+  if (!session) return { status: "none" };
+  if (session.length > MAX_HEADER_BYTES) return { status: "unknown_key", reason: "session header too large" };
+  const sess = parseJws(session);
+  if (!sess) return { status: "unknown_key", reason: "session: not a compact JWS" };
+  const iss = sess.payload.iss;
+  if (typeof iss !== "string" || !iss) return { status: "unknown_key", reason: "session: no iss" };
+  const agent = (agents ?? []).find((a) => a.client_id === iss);
+  if (!agent) return { status: "unknown_key", reason: "untrusted agent" };
+  const operator = operatorOf(agent.client_id);
+  const invalid = (reason) => ({ status: "invalid", client_id: agent.client_id, operator, reason });
+  const sh = sess.header;
+  if (sh.typ !== SESSION_TYP) return invalid("session typ");
+  if (sh.alg !== "ES256") return invalid("session alg");
+  if (typeof sh.poppy_dlg !== "string" || !sh.poppy_dlg) return invalid("session has no poppy_dlg");
+  const dlg = parseJws(sh.poppy_dlg);
+  if (!dlg) return invalid("delegation: not a compact JWS");
+  const dh = dlg.header;
+  if (dh.typ !== DELEGATION_TYP) return invalid("delegation typ");
+  if (dh.alg !== "ES256" && dh.alg !== "PS384") return invalid("delegation alg");
+  const signer = typeof dh.kid === "string" && dh.kid ? agent.keys.find((k) => k.kid === dh.kid) : void 0;
+  if (!signer) return { status: "unknown_key", reason: "unknown delegation kid" };
+  if (signer.alg && signer.alg !== dh.alg) return invalid("delegation alg does not match key");
+  if (!await verifyJws(dlg, dh.alg, signer)) return invalid("delegation signature");
+  const dc = dlg.payload;
+  if (dc.iss !== iss) return invalid("delegation iss does not match session iss");
+  if (typeof dc.iat !== "number" || typeof dc.exp !== "number") return invalid("delegation missing iat or exp");
+  const dIat = Math.trunc(dc.iat);
+  const dExp = Math.trunc(dc.exp);
+  if (dExp <= dIat) return invalid("delegation exp is not after iat");
+  if (dExp - dIat > MAX_DELEGATION_SECONDS) return invalid("delegation lifetime exceeds 24h");
+  if (now > dExp + CLOCK_SKEW) return invalid("delegation expired");
+  if (dIat > now + CLOCK_SKEW) return invalid("delegation iat in the future");
+  const cnf = dc.cnf?.jwk;
+  if (!cnf || typeof cnf !== "object") return invalid("delegation has no cnf.jwk");
+  if (cnf.d !== void 0 && cnf.d !== "") return invalid("cnf.jwk contains private key material");
+  if (cnf.kty !== "EC" || cnf.crv !== "P-256") return invalid("cnf.jwk is not an EC P-256 key");
+  const tp = await thumbprint(cnf);
+  if (!tp || sh.kid !== tp) return invalid("session kid is not the delegated key thumbprint");
+  if (!await verifyJws(sess, "ES256", cnf)) return invalid("session signature");
+  const sc = sess.payload;
+  if (!nonEmpty(sc.sid) || !nonEmpty(sc.sub) || !nonEmpty(sc.jti)) return invalid("session missing sid, sub or jti");
+  if (sc.htm !== req.method) return invalid("htm does not match method");
+  const want = normalizeHtu(req.url);
+  const got = typeof sc.htu === "string" ? normalizeHtu(sc.htu) : null;
+  if (!want || !got || got !== want) return invalid("htu does not match request");
+  if (typeof sc.iat !== "number") return invalid("session missing iat");
+  const sIat = Math.trunc(sc.iat);
+  if (sIat > now + CLOCK_SKEW) return invalid("session iat in the future");
+  if (now - sIat > IAT_MAX_AGE + CLOCK_SKEW) return invalid("session iat too old");
+  if (sIat > dExp + CLOCK_SKEW) return invalid("session signed after its delegation expired");
+  const token = accessToken(req.authorization ?? "");
+  if (sc.ath !== void 0 && sc.ath !== "") {
+    if (!token) return invalid("ath present without an access token");
+    const sum = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)));
+    if (sc.ath !== b64urlEncode(sum)) return invalid("ath does not match the access token");
+  }
+  return {
+    status: "verified",
+    name: agent.name,
+    category: agent.category,
+    client_id: agent.client_id,
+    operator,
+    keyid: dh.kid,
+    delegated: true
+  };
+}
+function nonEmpty(v) {
+  return typeof v === "string" && v.length > 0;
+}
+function operatorOf(clientId) {
+  try {
+    return new URL(clientId).hostname.toLowerCase();
+  } catch {
+    return "";
+  }
+}
+function parseJws(s) {
+  const parts = s.split(".");
+  if (parts.length !== 3) return null;
+  try {
+    const header = JSON.parse(new TextDecoder().decode(b64urlDecode(parts[0])));
+    const payload = JSON.parse(new TextDecoder().decode(b64urlDecode(parts[1])));
+    if (!isObject(header) || !isObject(payload)) return null;
+    return { header, payload, signingInput: `${parts[0]}.${parts[1]}`, sig: b64urlDecode(parts[2]) };
+  } catch {
+    return null;
+  }
+}
+function isObject(v) {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+async function verifyJws(t, alg, key) {
+  const data = new TextEncoder().encode(t.signingInput);
+  try {
+    if (alg === "ES256") {
+      if (key.kty !== "EC" || key.crv !== "P-256" || t.sig.length !== 64) return false;
+      const pub = await crypto.subtle.importKey(
+        "jwk",
+        { kty: "EC", crv: "P-256", x: key.x, y: key.y, ext: true },
+        { name: "ECDSA", namedCurve: "P-256" },
+        false,
+        ["verify"]
+      );
+      return await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pub, t.sig, data);
+    }
+    if (alg === "PS384") {
+      if (key.kty !== "RSA" || !key.n || !key.e) return false;
+      const bits = b64urlDecode(key.n).length * 8;
+      if (bits < 2048 || bits > 4096) return false;
+      const pub = await crypto.subtle.importKey(
+        "jwk",
+        { kty: "RSA", n: key.n, e: key.e, alg: "PS384", ext: true },
+        { name: "RSA-PSS", hash: "SHA-384" },
+        false,
+        ["verify"]
+      );
+      return await crypto.subtle.verify({ name: "RSA-PSS", saltLength: 48 }, pub, t.sig, data);
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+async function thumbprint(k) {
+  let canon;
+  if (k.kty === "EC" && k.crv && k.x && k.y) {
+    canon = `{"crv":${JSON.stringify(k.crv)},"kty":"EC","x":${JSON.stringify(k.x)},"y":${JSON.stringify(k.y)}}`;
+  } else if (k.kty === "RSA" && k.n && k.e) {
+    canon = `{"e":${JSON.stringify(k.e)},"kty":"RSA","n":${JSON.stringify(k.n)}}`;
+  } else {
+    return null;
+  }
+  const sum = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canon)));
+  return b64urlEncode(sum);
+}
+function normalizeHtu(raw) {
+  const s = raw.trim();
+  const m = /^([a-zA-Z][a-zA-Z0-9+.-]*):\/\/([^/?#]*)([^?#]*)/.exec(s);
+  if (!m) return null;
+  const scheme = m[1].toLowerCase();
+  if (scheme !== "https" && scheme !== "http") return null;
+  let authority = m[2];
+  const at = authority.lastIndexOf("@");
+  if (at >= 0) authority = authority.slice(at + 1);
+  let host = authority;
+  let port = "";
+  const pm = /^(.*):(\d*)$/.exec(authority);
+  if (pm && !authority.endsWith("]")) {
+    host = pm[1];
+    port = pm[2];
+  }
+  host = host.toLowerCase();
+  if (!host) return null;
+  if (scheme === "https" && port === "443" || scheme === "http" && port === "80") port = "";
+  const path = m[3] === "" ? "/" : m[3];
+  return `${scheme}://${host}${port ? `:${port}` : ""}${path}`;
+}
+function accessToken(authz) {
+  const s = authz.trim();
+  const sp = s.indexOf(" ");
+  if (sp < 0) return "";
+  const scheme = s.slice(0, sp).toLowerCase();
+  if (scheme !== "bearer" && scheme !== "dpop") return "";
+  return s.slice(sp + 1).trim();
+}
+function b64urlDecode(s) {
+  if (!/^[A-Za-z0-9_-]*$/.test(s)) throw new Error("bad base64url");
+  const b64 = s.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - s.length % 4) % 4);
+  const bin = atob(b64);
+  const out = new Uint8Array(new ArrayBuffer(bin.length));
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function b64urlEncode(bytes) {
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+// ../clearance-worker/src/agent-identity.ts
+async function verifyAgentIdentity(request, signedAgents, poppyAgents) {
+  const hasPoppy = request.headers.has("poppy-session");
+  const [wba, poppy] = await Promise.all([
+    verifyWebBotAuth(request, signedAgents),
+    hasPoppy ? verifyPoppy(request, poppyAgents).catch(() => ({ status: "unknown_key", reason: "error" })) : Promise.resolve({ status: "none" })
+  ]);
+  return combineAgentIdentity(wba, poppy);
+}
+function combineAgentIdentity(wba, poppy) {
+  if (poppy.status === "verified") {
+    if (wba.status === "verified") {
+      return { ...wba, protocol: "both", delegated: true };
+    }
+    return {
+      status: "verified",
+      name: poppy.name,
+      category: poppy.category,
+      keyid: poppy.keyid,
+      protocol: "poppy",
+      delegated: true
+    };
+  }
+  if (wba.status === "verified") return { ...wba, protocol: "web_bot_auth", delegated: false };
+  if (poppy.status === "invalid" || wba.status === "invalid") return { status: "invalid" };
+  if (poppy.status === "unknown_key" || wba.status === "unknown_key") return { status: "unknown_key" };
+  return { status: "none" };
+}
+
 // ../clearance-worker/src/route-resolution.ts
 var TRUST_RANK = {
   "attested-human": 2,
@@ -1264,7 +1559,7 @@ async function gateChecks(request, config2, platform, covered, excepted) {
     const behavior = behaviorForCategory(botCategory);
     return { pass: true, label: "verified-bot", behavior, crawler: { behavior, exempted: true } };
   }
-  const agent = await verifyWebBotAuth(request, config2.signed_agents);
+  const agent = await verifyAgentIdentity(request, config2.signed_agents, config2.poppy_agents);
   if (agent.status === "verified" && exemptsAgent(agent.category, config2)) {
     return { pass: true, label: "signed-agent", behavior: agentBehavior(agent.category), crawler: { behavior: agentBehavior(agent.category), exempted: true } };
   }
@@ -1369,8 +1664,8 @@ async function verifyToken(token, keys, tenant) {
   try {
     const dot = token.indexOf(".");
     if (dot < 0) return null;
-    const payload = b64urlDecode(token.slice(0, dot));
-    const sig = b64urlDecode(token.slice(dot + 1));
+    const payload = b64urlDecode2(token.slice(0, dot));
+    const sig = b64urlDecode2(token.slice(dot + 1));
     const claims = JSON.parse(new TextDecoder().decode(payload));
     const key = keys.find((k) => k.kid === claims.kid);
     if (!key) return null;
@@ -1390,7 +1685,7 @@ async function verifyToken(token, keys, tenant) {
     return null;
   }
 }
-function b64urlDecode(s) {
+function b64urlDecode2(s) {
   const b64 = s.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - s.length % 4) % 4);
   return bytesOf(atob(b64));
 }
@@ -2358,7 +2653,7 @@ async function forwardWithVerdict(request, context, verdict) {
 }
 
 // src/sensor/build.ts
-var BUILD = "netlify-903383b16475";
+var BUILD = "netlify-8bc38d75aaaa";
 
 // src/sensor/entry.ts
 var DEFAULT_INGEST = "https://in.webdecoy.com";
