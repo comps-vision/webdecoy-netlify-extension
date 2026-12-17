@@ -19,7 +19,8 @@
  * and an outage.
  */
 
-import { evaluate, readCookie, outagePassApplies, withOutagePass } from '../../../clearance-worker/src/decision';
+import { evaluateWithPolicy } from '../../../clearance-worker/src/agent-delivery';
+import { readCookie, outagePassApplies, withOutagePass } from '../../../clearance-worker/src/decision';
 import { OUTAGE_PATH, OUTAGE_COOKIE, handleOutage, verifyPass } from '../../../clearance-worker/src/outage-pass';
 import {
   getConfig,
@@ -97,13 +98,21 @@ export async function runGate(
 
     if (!config) return undefined; // config unreachable -> the chain continues
 
-    let verdict = await evaluate(request, config, {
+    const reporter = {
+      siteKey: env.siteKey,
+      apiBase: env.ingest,
+      scannerId: env.scannerId,
+      sensorKey: env.sensorKey,
+      bundleVersion: env.version,
+      capabilities: NETLIFY_VALIDATOR_CAPABILITIES,
+    };
+    let verdict = await evaluateWithPolicy(request, config, {
       siteKey: env.siteKey,
       // Netlify verifies crawlers itself, and pays a DNS round trip for the
       // answer, so it is asked for only where it can change one (#1187).
       verifiedBotCategory: (req, covered) =>
         verifiedBotCategory(context.ip ?? '', req.headers.get('user-agent') ?? '', covered),
-    });
+    }, reporter, 'netlify', context.waitUntil?.bind(context));
 
     // The return path (#435, #1189). Same contract as on the Worker: returns
     // void, throws nothing, sends inside waitUntil. Deleting this call must
@@ -123,14 +132,7 @@ export async function runGate(
       // including fields added after this call was written (#1197).
       verdict,
       url.hostname,
-      {
-        siteKey: env.siteKey,
-        apiBase: env.ingest,
-        scannerId: env.scannerId,
-        sensorKey: env.sensorKey,
-        bundleVersion: env.version,
-        capabilities: NETLIFY_VALIDATOR_CAPABILITIES,
-      },
+      reporter,
       { waitUntil: (p) => context.waitUntil?.(p) },
       Date.now()
     );

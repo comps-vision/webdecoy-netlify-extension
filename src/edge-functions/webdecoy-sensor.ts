@@ -46,6 +46,8 @@ var AGENTS = [
   ["sbintuitionsbot", "SBIntuitionsBot", "sbintuitionsbot", "crawler"],
   ["clueweb-crawler", "ClueWeb-Crawler", "clueweb-crawler", "crawler"],
   ["icc-crawler", "ICC-Crawler", "icc-crawler", "crawler"],
+  ["freeserpaibot", "FreeSerpAIBot", "freeserpaibot", "crawler"],
+  ["aiwebindex/", "AIWebIndex", "aiwebindex", "crawler"],
   ["dulenobot", "dulenobot", "dulenobot", "crawler"],
   ["secureaibot", "SecureAIBot", "secureaibot", "crawler"],
   ["eurekasearchbot", "EurekaSearchBot", "eurekasearchbot", "crawler"],
@@ -132,6 +134,7 @@ var AGENTS = [
   ["opencode-smartfetch", "opencode-smartfetch", "opencode-smartfetch", "crawler"],
   ["deepseek-harness", "deepseek-harness", "deepseek-harness", "crawler"],
   ["agentdrivesagent/", "AgentDrivesAgent", "agentdrivesagent", "crawler"],
+  ["toweyabot", "ToweyaBot", "toweyabot", "crawler"],
   ["bertinabot", "BertinaBot", "bertinabot", "crawler"],
   ["aprycobot", "AprycoBot", "aprycobot", "crawler"],
   ["seekportbot", "SeekportBot", "seekportbot", "crawler"],
@@ -188,6 +191,7 @@ var AGENTS = [
   ["officestorebot", "officestorebot", "officestorebot", "crawler"],
   ["semanticscholarbot", "SemanticScholarBot", "semanticscholarbot", "crawler"],
   ["ntentbot", "NTENTbot", "ntentbot", "crawler"],
+  ["geotrus/", "GEOTrus", "geotrus", "crawler"],
   ["hypefactors.com", "Buck", "buck", "crawler"],
   ["vercatus/", "Vercatus", "vercatus", "crawler"],
   ["blexbot", "BLEXBot", "blexbot", "crawler"],
@@ -300,6 +304,7 @@ var AGENTS = [
   ["splash", "Splash", "splash", "tool"],
   ["browserless", "Browserless", "browserless", "tool"],
   ["browserbase", "Browserbase", "browserbase", "tool"],
+  ["intelx.io_bot", "Intelligence X", "intelx-bot", "crawler"],
   ["bnf.fr_bot", "BnF", "bnf-bot", "crawler"],
   ["loc.gov/programs/web-archiving", "Library of Congress", "loc-web-archiving", "crawler"],
   ["ia_archiver", "Internet Archive", "ia-archiver", "crawler"],
@@ -307,6 +312,8 @@ var AGENTS = [
   ["wayback", "Wayback Machine", "wayback", "crawler"],
   ["heritrix", "Heritrix", "heritrix", "crawler"],
   ["brozzler", "Brozzler", "brozzler", "crawler"],
+  ["leikibot", "Leikibot", "leikibot", "crawler"],
+  ["peer39_crawler", "Peer39", "peer39-crawler", "crawler"],
   ["qcbot/", "QUIC.cloud Bot", "qcbot", "crawler"],
   ["akkoma ", "Akkoma", "akkoma", "crawler"],
   ["arenaunfurlbot", "ArenaUnfurlBot", "arenaunfurlbot", "crawler"],
@@ -428,6 +435,12 @@ var AGENTS = [
   ["rssbot/", "RSSBot", "rssbot", "crawler"],
   ["hatena", "Hatena", "hatena", "crawler"],
   ["newsai/", "newsai", "newsai", "crawler"],
+  ["boternitybot", "BOTERNITYBot", "boternitybot", "crawler"],
+  ["agentcensus-crawler", "agentcensus-crawler", "agentcensus-crawler", "crawler"],
+  ["speroll-adstxt-crawler", "Speroll-AdsTxt-Crawler", "speroll-adstxt-crawler", "crawler"],
+  ["domainmetadatabot", "DomainMetaDataBot", "domainmetadatabot", "crawler"],
+  ["webatlabot", "webatlabot", "webatlabot", "crawler"],
+  ["astraciabot", "AstraciaBot", "astraciabot", "crawler"],
   ["kaupr/", "Kaupr", "kaupr", "crawler"],
   ["stratadb-bot", "StrataDB-Bot", "stratadb-bot", "crawler"],
   ["quantcastbot", "Quantcastbot", "quantcastbot", "crawler"],
@@ -618,6 +631,708 @@ function buildPayload(request, url, siteKey, scannerId, context, v) {
       netlify_request_id: context.requestId ?? ""
     }
   };
+}
+
+// ../clearance-worker/src/agents.generated.ts
+var AGENTS2 = [
+  ["prompsitcrawler", "PrompsitCrawler", "prompsitcrawler", "crawler"],
+  ["trainingdatafoundationbot", "TrainingDataFoundationBot", "trainingdatafoundationbot", "crawler"],
+  ["hunyuan/", "Hunyuan", "hunyuan", "crawler"],
+  ["speridlabsresearchcrawler", "SperidLabsResearchCrawler", "speridlabsresearchcrawler", "crawler"],
+  ["abliterantbot", "AbliterantBot", "abliterantbot", "crawler"],
+  ["tokenfoundrybot", "TokenFoundryBot", "tokenfoundrybot", "crawler"],
+  ["reflectionbot", "Reflectionbot", "reflectionbot", "crawler"],
+  ["gptbot", "GPTBot", "gptbot", "crawler"],
+  ["claudebot", "ClaudeBot", "claudebot", "crawler"],
+  ["anthropic-ai", "Anthropic", "anthropic", "crawler"],
+  ["claude-web", "Claude-Web", "claude-web", "crawler"],
+  ["ccbot", "CCBot", "ccbot", "crawler"],
+  ["google-extended", "Google-Extended", "google-extended", "crawler"],
+  ["bytespider", "ByteSpider", "bytespider", "crawler"],
+  ["amazonbot", "Amazonbot", "amazonbot", "crawler"],
+  ["facebookbot", "FacebookBot", "facebookbot", "crawler"],
+  ["meta-externalagent", "Meta-ExternalAgent", "meta-externalagent", "crawler"],
+  ["cohere-ai", "Cohere", "cohere-ai", "crawler"],
+  ["cohere", "Cohere", "cohere-ai", "crawler"],
+  ["applebot-extended", "Applebot-Extended", "applebot-extended", "crawler"],
+  ["youbot", "YouBot", "youbot", "crawler"],
+  ["mistralbot", "MistralBot", "mistral", "crawler"],
+  ["ai2bot", "AI2Bot", "ai2bot", "crawler"],
+  ["deepseekbot", "DeepSeek", "deepseek", "crawler"],
+  ["qwen", "Qwen", "qwen", "crawler"],
+  ["webzio", "Webz.io", "webzio", "crawler"],
+  ["sentibot", "Sentibot", "sentibot", "crawler"],
+  ["omgili", "Omgili", "omgili", "crawler"],
+  ["img2dataset", "img2dataset", "img2dataset", "crawler"],
+  ["timpibot", "Timpibot", "timpibot", "crawler"],
+  ["velenpublicwebcrawler", "VelenPublicWebCrawler", "velenpublicwebcrawler", "crawler"],
+  ["isscyberriskcrawler", "ISSCyberRiskCrawler", "isscyberriskcrawler", "crawler"],
+  ["friendlycrawler", "FriendlyCrawler", "friendlycrawler", "crawler"],
+  ["elevenlabscrawler", "ElevenlabsCrawler", "elevenlabscrawler", "crawler"],
+  ["riverbot", "RiverBot", "riverbot", "crawler"],
+  ["kimibot", "KimiBot", "kimibot", "crawler"],
+  ["moonshotbot", "MoonshotBot", "moonshotbot", "crawler"],
+  ["chatglm-spider", "ChatGLM-Spider", "chatglm-spider", "crawler"],
+  ["mistralai-training", "MistralAI-Training", "mistralai-training", "crawler"],
+  ["imagespider", "imageSpider", "imagespider", "crawler"],
+  ["laion-huggingface-processor", "laion-huggingface-processor", "laion-huggingface-processor", "crawler"],
+  ["sbintuitionsbot", "SBIntuitionsBot", "sbintuitionsbot", "crawler"],
+  ["clueweb-crawler", "ClueWeb-Crawler", "clueweb-crawler", "crawler"],
+  ["icc-crawler", "ICC-Crawler", "icc-crawler", "crawler"],
+  ["freeserpaibot", "FreeSerpAIBot", "freeserpaibot", "crawler"],
+  ["aiwebindex/", "AIWebIndex", "aiwebindex", "crawler"],
+  ["dulenobot", "dulenobot", "dulenobot", "crawler"],
+  ["secureaibot", "SecureAIBot", "secureaibot", "crawler"],
+  ["eurekasearchbot", "EurekaSearchBot", "eurekasearchbot", "crawler"],
+  ["borderxbot", "BorderxBot", "borderxbot", "crawler"],
+  ["qualifiedbot", "QualifiedBot", "qualifiedbot", "crawler"],
+  ["navubot", "NavuBot", "navubot", "crawler"],
+  ["karlacrawler", "KarlaCrawler", "karlacrawler", "crawler"],
+  ["chathivecrawler", "ChathiveCrawler", "chathivecrawler", "crawler"],
+  ["generalretrievalbot", "GeneralRetrievalBot", "generalretrievalbot", "crawler"],
+  ["andi-searchbot", "Andi-SearchBot", "andi-searchbot", "crawler"],
+  ["talarionsearchbot", "TalarionSearchBot", "talarionsearchbot", "crawler"],
+  ["unfragilebot", "UnfragileBot", "unfragilebot", "crawler"],
+  ["aranet-searchbot", "Aranet-SearchBot", "aranet-searchbot", "crawler"],
+  ["duckassistbot", "DuckAssistBot", "duckassistbot", "crawler"],
+  ["sofyabot", "SofyaBot", "sofyabot", "crawler"],
+  ["xai-searchbot", "xAI-SearchBot", "xai-searchbot", "crawler"],
+  ["linkupbot", "LinkupBot", "linkupbot", "crawler"],
+  ["perplexitybot/", "PerplexityBot", "perplexitybot", "crawler"],
+  ["claude-searchbot", "Claude-SearchBot", "claude-searchbot", "crawler"],
+  ["oai-searchbot", "OAI-SearchBot", "oai-searchbot", "crawler"],
+  ["searchgpt", "SearchGPT", "searchgpt", "crawler"],
+  ["phind", "Phind", "phind", "crawler"],
+  ["kagi", "Kagi", "kagi", "crawler"],
+  ["exasearchbot", "Exa", "exa", "crawler"],
+  ["exabot", "Exa", "exa", "crawler"],
+  ["shapbot", "ShapBot", "shapbot", "crawler"],
+  ["meta-webindexer", "Meta-WebIndexer", "meta-webindexer", "crawler"],
+  ["metaphor", "Metaphor", "metaphor", "crawler"],
+  ["tavily", "Tavily", "tavily", "crawler"],
+  ["bravesearch", "BraveSearch", "brave-search", "crawler"],
+  ["neevabot", "NeevaBot", "neeva", "crawler"],
+  ["kimi-searchbot", "Kimi-SearchBot", "kimi-searchbot", "crawler"],
+  ["isonsearchbot", "IsonSearchBot", "isonsearchbot", "crawler"],
+  ["keenablebot", "KeenableBot", "keenablebot", "crawler"],
+  ["azureai-searchbot", "AzureAI-SearchBot", "azureai-searchbot", "crawler"],
+  ["grokbot", "GrokBot", "grokbot", "crawler"],
+  ["mistralai-index", "MistralAI-Index", "mistralai-index", "crawler"],
+  ["amzn-searchbot", "Amzn-SearchBot", "amzn-searchbot", "crawler"],
+  ["google-cloudvertexbot", "Google-CloudVertexBot", "google-cloudvertexbot", "crawler"],
+  ["cloudflare-ai-search", "Cloudflare AI Search", "cloudflare-ai-search", "crawler"],
+  ["cloudflare-autorag", "Cloudflare AI Search", "cloudflare-ai-search", "crawler"],
+  ["atlassian-bot", "atlassian-bot", "atlassian-bot", "crawler"],
+  ["amazon-bedrock-knowledgebase", "Amazon Bedrock Knowledge Bases", "amazon-bedrock-knowledgebase", "crawler"],
+  ["amazon-qbusiness", "Amazon Q Business", "amazon-qbusiness", "crawler"],
+  ["amazon-kendra", "Amazon Kendra", "amazon-kendra", "crawler"],
+  ["linerbot", "LinerBot", "linerbot", "crawler"],
+  ["context7-crawler", "Context7-Crawler", "context7-crawler", "crawler"],
+  ["zanistabot", "ZanistaBot", "zanistabot", "crawler"],
+  ["iaskspider", "iaskspider", "iaskspider", "crawler"],
+  ["anomura/", "Anomura", "anomura", "crawler"],
+  ["channel3bot", "Channel3Bot", "channel3bot", "crawler"],
+  ["proratainc", "ProRata", "prorata", "crawler"],
+  ["devin/", "Devin", "devin", "crawler"],
+  ["echoboxbot", "EchoboxBot", "echoboxbot", "crawler"],
+  ["operator", "Operator", "operator", "crawler"],
+  ["claude-user", "Claude-User", "claude-user", "crawler"],
+  ["claude-code/", "Claude-User", "claude-user", "crawler"],
+  ["gemini-user", "Gemini-User", "gemini-user", "crawler"],
+  ["googleagent-mariner", "GoogleAgent-Mariner", "googleagent-mariner", "crawler"],
+  ["mariner", "GoogleAgent-Mariner", "googleagent-mariner", "crawler"],
+  ["amazonbuyforme", "AmazonBuyForMe", "amazon-buyforme", "crawler"],
+  ["buyforme", "AmazonBuyForMe", "amazon-buyforme", "crawler"],
+  ["browser-use", "Browser-Use", "browser-use", "crawler"],
+  ["stagehand", "Stagehand", "stagehand", "crawler"],
+  ["manus-user", "Manus-User", "manus-user", "crawler"],
+  ["multion", "MultiOn", "multion", "crawler"],
+  ["opencode-user", "OpenCode-User", "opencode-user", "crawler"],
+  ["google-agent", "Google-Agent", "google-agent", "crawler"],
+  ["googleagent-urlcontext", "GoogleAgent-URLContext", "googleagent-urlcontext", "crawler"],
+  ["google-jetski-antigravity", "Google Antigravity", "google-antigravity", "crawler"],
+  ["amzn-user", "Amzn-User", "amzn-user", "crawler"],
+  ["amazon-quick-on-behalf-of-", "Amazon Quick", "amazon-quick", "crawler"],
+  ["amazon-bedrock-agentcore-browser", "Amazon Bedrock AgentCore Browser", "amazon-bedrock-agentcore-browser", "crawler"],
+  ["kiroserver/", "Kiro", "kiro", "crawler"],
+  ["claude-agent/", "Claude-Agent", "claude-agent", "crawler"],
+  ["grok-agent/", "grok-agent", "grok-agent", "crawler"],
+  ["mozilla-tabstack", "Mozilla Tabstack", "mozilla-tabstack", "crawler"],
+  ["isonai-user/", "IsonAI-User", "isonai-user", "crawler"],
+  ["liner-user/", "Liner-User", "liner-user", "crawler"],
+  ["minimaxagent", "MiniMaxAgent", "minimax-agent", "crawler"],
+  ["qodercli", "Qoder", "qoder", "crawler"],
+  ["zcode-webfetch", "ZCode", "zcode", "crawler"],
+  ["augment-webfetch", "Augment Code", "augment-code", "crawler"],
+  ["opencode-smartfetch", "opencode-smartfetch", "opencode-smartfetch", "crawler"],
+  ["deepseek-harness", "deepseek-harness", "deepseek-harness", "crawler"],
+  ["agentdrivesagent/", "AgentDrivesAgent", "agentdrivesagent", "crawler"],
+  ["toweyabot", "ToweyaBot", "toweyabot", "crawler"],
+  ["bertinabot", "BertinaBot", "bertinabot", "crawler"],
+  ["aprycobot", "AprycoBot", "aprycobot", "crawler"],
+  ["seekportbot", "SeekportBot", "seekportbot", "crawler"],
+  ["search.marginalia.nu", "Marginalia Search", "marginalia", "crawler"],
+  ["freespokecrawler", "FreespokeCrawler", "freespokecrawler", "crawler"],
+  ["algolia crawler", "Algolia Crawler", "algolia-crawler", "crawler"],
+  ["coveobot", "Coveobot", "coveobot", "crawler"],
+  ["addsearchbot", "AddSearchBot", "addsearchbot", "crawler"],
+  ["epochal-search", "Epochal-Search", "epochal-search", "crawler"],
+  ["mwmbl-crawler", "Mwmbl", "mwmbl-crawler", "crawler"],
+  ["t2bot/", "T2Bot", "t2bot", "crawler"],
+  ["loadedbot", "LoadedBot", "loadedbot", "crawler"],
+  ["jambot", "Jambot", "jambot", "crawler"],
+  ["fyndbot", "fyndbot", "fyndbot", "crawler"],
+  ["pexelsbot", "PexelsBot", "pexelsbot", "crawler"],
+  ["360spider", "360Spider", "360spider", "crawler"],
+  ["cgmsearchbot", "CGMSearchBot", "cgmsearchbot", "crawler"],
+  ["iboubot", "IbouBot", "iboubot", "crawler"],
+  ["ibou-search", "IbouBot", "iboubot", "crawler"],
+  ["googlebot", "Googlebot", "googlebot", "crawler"],
+  ["google-inspectiontool", "Google-InspectionTool", "google-inspectiontool", "crawler"],
+  ["bingbot", "Bingbot", "bingbot", "crawler"],
+  ["msnbot", "MSNBot", "msnbot", "crawler"],
+  ["yandexbot", "YandexBot", "yandexbot", "crawler"],
+  ["yandex.com/bots", "YandexBot", "yandexbot", "crawler"],
+  ["baiduspider", "Baiduspider", "baiduspider", "crawler"],
+  ["petalbot", "PetalBot", "petalbot", "crawler"],
+  ["duckduckbot", "DuckDuckBot", "duckduckbot", "crawler"],
+  ["applebot", "Applebot", "applebot", "crawler"],
+  ["sogou", "Sogou Spider", "sogou", "crawler"],
+  ["qwantify", "Qwantify", "qwantify", "crawler"],
+  ["qwantbot", "Qwantify", "qwantify", "crawler"],
+  ["yeti/", "Naver", "naver", "crawler"],
+  ["naverbot", "Naver", "naver", "crawler"],
+  ["seznambot", "SeznamBot", "seznam", "crawler"],
+  ["mojeekbot", "MojeekBot", "mojeek", "crawler"],
+  ["slurp", "Yahoo! Slurp", "yahoo-slurp", "crawler"],
+  ["bravebot", "Bravebot", "bravebot", "crawler"],
+  ["coccocbot", "Coc Coc", "coccocbot", "crawler"],
+  ["help.coccoc.com", "Coc Coc", "coccocbot", "crawler"],
+  ["yisouspider", "YisouSpider", "yisouspider", "crawler"],
+  ["yepbot", "YepBot", "yepbot", "crawler"],
+  ["googleother", "GoogleOther", "googleother", "crawler"],
+  ["storebot-google", "Storebot-Google", "storebot-google", "crawler"],
+  ["geedoshopproductfinder", "Geedo", "geedo", "crawler"],
+  ["geedoproductsearch", "Geedo", "geedo", "crawler"],
+  ["geedobot", "Geedo", "geedo", "crawler"],
+  ["yacybot", "YaCy", "yacybot", "crawler"],
+  ["cl0q-crawler", "cl0q", "cl0q", "crawler"],
+  ["cl0q-discovery", "cl0q", "cl0q", "crawler"],
+  ["cl0q-favicon", "cl0q", "cl0q", "crawler"],
+  ["amazonproductdiscovery", "Amazon Product Discovery", "amazon-product-discovery", "crawler"],
+  ["amazonsellerinitiatedlisting", "Amazon Product Discovery", "amazon-product-discovery", "crawler"],
+  ["officestorebot", "officestorebot", "officestorebot", "crawler"],
+  ["semanticscholarbot", "SemanticScholarBot", "semanticscholarbot", "crawler"],
+  ["ntentbot", "NTENTbot", "ntentbot", "crawler"],
+  ["geotrus/", "GEOTrus", "geotrus", "crawler"],
+  ["hypefactors.com", "Buck", "buck", "crawler"],
+  ["vercatus/", "Vercatus", "vercatus", "crawler"],
+  ["blexbot", "BLEXBot", "blexbot", "crawler"],
+  ["seobilitybot", "SeobilityBot", "seobilitybot", "crawler"],
+  ["sitecheck-sitecrawl", "Siteimprove", "siteimprove", "crawler"],
+  ["screpy", "ScrepyBot", "screpybot", "crawler"],
+  ["clearscopebot", "Clearscopebot", "clearscopebot", "crawler"],
+  ["sitedecaybot", "SiteDecayBot", "sitedecaybot", "crawler"],
+  ["agentreadyscan", "AgentReadyScan", "agentreadyscan", "crawler"],
+  ["crawlcheck/", "CrawlCheck", "crawlcheck", "crawler"],
+  ["kostobot", "KostoBot", "kostobot", "crawler"],
+  ["keys-so-bot", "keys.so", "keys-so-bot", "crawler"],
+  ["crolbot", "CrolBot", "crolbot", "crawler"],
+  ["ahrefsbot", "AhrefsBot", "ahrefsbot", "crawler"],
+  ["ahrefs", "AhrefsBot", "ahrefsbot", "crawler"],
+  ["semrushbot", "SemrushBot", "semrushbot", "crawler"],
+  ["semrush", "SemrushBot", "semrushbot", "crawler"],
+  ["mj12bot", "MJ12bot", "mj12bot", "crawler"],
+  ["dotbot", "DotBot", "dotbot", "crawler"],
+  ["rogerbot", "Rogerbot", "rogerbot", "crawler"],
+  ["screaming frog", "Screaming Frog", "screaming-frog", "crawler"],
+  ["sitebulb", "Sitebulb", "sitebulb", "crawler"],
+  ["deepcrawl", "DeepCrawl", "deepcrawl", "crawler"],
+  ["lumar", "DeepCrawl", "deepcrawl", "crawler"],
+  ["oncrawl", "OnCrawl", "oncrawl", "crawler"],
+  ["botify", "Botify", "botify", "crawler"],
+  ["contentking", "ContentKing", "contentking", "crawler"],
+  ["sistrix", "SISTRIX", "sistrix", "crawler"],
+  ["serpstat", "Serpstat", "serpstat", "crawler"],
+  ["spyfu", "SpyFu", "spyfu", "crawler"],
+  ["meta-externalads", "meta-externalads", "meta-externalads", "crawler"],
+  ["dataforseobot", "DataForSeoBot", "dataforseobot", "crawler"],
+  ["barkrowler", "Barkrowler", "barkrowler", "crawler"],
+  ["scrunchbot", "Scrunchbot", "scrunchbot", "crawler"],
+  ["webxtrendbot", "webXtrendBot", "webxtrendbot", "crawler"],
+  ["serankingbacklinksbot", "SERankingBacklinksBot", "serankingbacklinksbot", "crawler"],
+  ["awariobot", "AwarioBot", "awariobot", "crawler"],
+  ["awariosmartbot", "AwarioBot", "awariobot", "crawler"],
+  ["seojuice-searchbot", "SEOJuice-SearchBot", "seojuice-searchbot", "crawler"],
+  ["trendictionbot", "trendictionbot", "trendictionbot", "crawler"],
+  ["hubspot crawler", "HubSpot Crawler", "hubspot-crawler", "crawler"],
+  ["hubspot webcrawler", "HubSpot Crawler", "hubspot-crawler", "crawler"],
+  ["hubspot single page link check", "HubSpot Crawler", "hubspot-crawler", "crawler"],
+  ["hubspot connect", "HubSpot Crawler", "hubspot-crawler", "crawler"],
+  ["brightedge crawler", "BrightEdge Crawler", "brightedge", "crawler"],
+  ["sebot-wa", "SE Ranking", "se-ranking", "crawler"],
+  ["searchatlas", "Search Atlas", "searchatlas", "crawler"],
+  ["yextbot", "YextBot", "yextbot", "crawler"],
+  ["accessiblewebbot", "AccessibleWebBot", "accessiblewebbot", "crawler"],
+  ["iisec.ac.jp", "IISEC research scanner", "iisec", "crawler"],
+  ["merchantsecurityscanner", "MerchantSecurityScanner", "merchantsecurityscanner", "crawler"],
+  ["tldwpbot", "TLDWPBot", "tldwpbot", "crawler"],
+  ["bitsightbot", "BitSightBot", "bitsightbot", "crawler"],
+  ["l9scan", "LeakIX", "leakix", "crawler"],
+  ["modatscanner", "ModatScanner", "modatscanner", "crawler"],
+  ["umaibot", "UmaiBot", "umaibot", "crawler"],
+  ["artex-enrich/", "ARTEX", "artex", "tool"],
+  ["nessus", "Nessus", "nessus", "crawler"],
+  ["qualys", "Qualys", "qualys", "crawler"],
+  ["shodan", "Shodan", "shodan", "crawler"],
+  ["censys", "Censys", "censys", "crawler"],
+  ["nmap", "Nmap", "nmap", "crawler"],
+  ["zap/", "OWASP ZAP", "zap", "crawler"],
+  ["burp", "Burp Suite", "burp", "crawler"],
+  ["nikto", "Nikto", "nikto", "crawler"],
+  ["nuclei", "Nuclei", "nuclei", "crawler"],
+  ["acunetix", "Acunetix", "acunetix", "crawler"],
+  ["netsparker", "Netsparker", "netsparker", "crawler"],
+  ["detectify", "Detectify", "detectify", "crawler"],
+  ["palo alto networks", "Palo Alto Networks Cortex Xpanse", "paloalto-xpanse", "crawler"],
+  ["recordedfuture", "Recorded Future Crawler", "recordedfuture", "crawler"],
+  ["developers.cloudflare.com/security-center", "Cloudflare Security Center", "cloudflare-security-center", "crawler"],
+  ["virustotalcloud", "VirusTotal", "virustotal-cloud", "crawler"],
+  ["intruder", "Intruder", "intruder", "crawler"],
+  ["netcraftsurveyagent", "Netcraft", "netcraft", "crawler"],
+  ["internetmeasurement", "Driftnet", "driftnet", "crawler"],
+  ["t3versionsbot", "t3versionsBot", "t3versionsbot", "crawler"],
+  ["norma/", "Norma WebFetch", "norma", "tool"],
+  ["python-requests", "Python-Requests", "python-requests", "tool"],
+  ["python-urllib", "Python-urllib", "python-urllib", "tool"],
+  ["python/", "Python", "python", "tool"],
+  ["scrapy", "Scrapy", "scrapy", "tool"],
+  ["httpx", "HTTPX", "httpx", "tool"],
+  ["aiohttp", "aiohttp", "aiohttp", "tool"],
+  ["beautifulsoup", "BeautifulSoup", "beautifulsoup", "tool"],
+  ["node-fetch", "node-fetch", "node-fetch", "tool"],
+  ["axios/", "Axios", "axios", "tool"],
+  ["got/", "Got", "got", "tool"],
+  ["undici", "Undici", "undici", "tool"],
+  ["go-http-client", "Go-HTTP-Client", "go-http-client", "tool"],
+  ["colly", "Colly", "colly", "tool"],
+  ["java/", "Java", "java", "tool"],
+  ["okhttp", "OkHttp", "okhttp", "tool"],
+  ["apache-httpclient/", "Apache-HttpClient", "apache-httpclient", "tool"],
+  ["jsoup", "Jsoup", "jsoup", "tool"],
+  ["guzzlehttp", "GuzzleHttp", "guzzlehttp", "tool"],
+  ["php/", "PHP", "php", "tool"],
+  ["ruby/", "Ruby", "ruby", "tool"],
+  ["faraday", "Faraday", "faraday", "tool"],
+  ["mechanize", "Mechanize", "mechanize", "tool"],
+  ["nutch", "Apache Nutch", "nutch", "tool"],
+  ["grub-client", "Grub", "grub", "tool"],
+  ["crawl4ai", "Crawl4AI", "crawl4ai", "tool"],
+  ["deno/", "Deno", "deno", "tool"],
+  ["headlesschrome", "HeadlessChrome", "headlesschrome", "tool"],
+  ["puppeteer", "Puppeteer", "puppeteer", "tool"],
+  ["playwright", "Playwright", "playwright", "tool"],
+  ["selenium", "Selenium", "selenium", "tool"],
+  ["phantomjs", "PhantomJS", "phantomjs", "tool"],
+  ["splash", "Splash", "splash", "tool"],
+  ["browserless", "Browserless", "browserless", "tool"],
+  ["browserbase", "Browserbase", "browserbase", "tool"],
+  ["intelx.io_bot", "Intelligence X", "intelx-bot", "crawler"],
+  ["bnf.fr_bot", "BnF", "bnf-bot", "crawler"],
+  ["loc.gov/programs/web-archiving", "Library of Congress", "loc-web-archiving", "crawler"],
+  ["ia_archiver", "Internet Archive", "ia-archiver", "crawler"],
+  ["archive.org_bot", "Archive.org", "archive-org-bot", "crawler"],
+  ["wayback", "Wayback Machine", "wayback", "crawler"],
+  ["heritrix", "Heritrix", "heritrix", "crawler"],
+  ["brozzler", "Brozzler", "brozzler", "crawler"],
+  ["leikibot", "Leikibot", "leikibot", "crawler"],
+  ["peer39_crawler", "Peer39", "peer39-crawler", "crawler"],
+  ["qcbot/", "QUIC.cloud Bot", "qcbot", "crawler"],
+  ["akkoma ", "Akkoma", "akkoma", "crawler"],
+  ["arenaunfurlbot", "ArenaUnfurlBot", "arenaunfurlbot", "crawler"],
+  ["ezoicbot", "EzoicBot", "ezoicbot", "crawler"],
+  ["curlshipbot", "CurlShipBot", "curlshipbot", "crawler"],
+  ["criteobot", "CriteoBot", "criteobot", "crawler"],
+  ["taboolabot", "Taboolabot", "taboolabot", "crawler"],
+  ["opengraph.io", "OpenGraph.io", "opengraph-io", "crawler"],
+  ["findfiles.net-linkchecker", "FindFiles.net LinkChecker", "findfiles-linkchecker", "crawler"],
+  ["findfiles.net/", "FindFiles.net", "findfiles-bot", "crawler"],
+  ["findfiles.net-faviconfetcher", "FindFiles.net", "findfiles-bot", "crawler"],
+  ["hstspreload-bot", "hstspreload-bot", "hstspreload-bot", "crawler"],
+  ["googlemessages", "GoogleMessages", "google-messages", "crawler"],
+  ["facebookexternalhit", "Facebook", "facebookexternalhit", "crawler"],
+  ["facebot", "Facebot", "facebot", "crawler"],
+  ["twitterbot", "Twitterbot", "twitterbot", "crawler"],
+  ["linkedinbot", "LinkedInBot", "linkedinbot", "crawler"],
+  ["slackbot", "Slackbot", "slackbot", "crawler"],
+  ["telegrambot", "TelegramBot", "telegrambot", "crawler"],
+  ["whatsapp", "WhatsApp", "whatsapp", "crawler"],
+  ["discordbot", "Discordbot", "discordbot", "crawler"],
+  ["pinterest", "Pinterest", "pinterestbot", "crawler"],
+  ["tumblr", "Tumblr", "tumblr", "crawler"],
+  ["reddit", "Reddit", "reddit", "crawler"],
+  ["embedly", "Embedly", "embedly", "crawler"],
+  ["iframely", "Iframely", "iframely", "crawler"],
+  ["adsbot-google", "AdsBot-Google", "adsbot-google", "crawler"],
+  ["stripebot", "Stripebot", "stripebot", "crawler"],
+  ["google-read-aloud", "Google-Read-Aloud", "google-read-aloud", "crawler"],
+  ["google-safety", "Google-Safety", "google-safety", "crawler"],
+  ["oai-adsbot", "OAI-AdsBot", "oai-adsbot", "crawler"],
+  ["kakaobot", "KakaoBot", "kakaobot", "crawler"],
+  ["meta-externalhit", "Meta-ExternalHit", "meta-externalhit", "crawler"],
+  ["facebookcatalog/", "facebookcatalog", "facebookcatalog", "crawler"],
+  ["slack-imgproxy", "Slack-ImgProxy", "slack-imgproxy", "crawler"],
+  ["skypeuripreview", "SkypeUriPreview", "skypeuripreview", "crawler"],
+  ["bingpreview/", "BingPreview", "bingpreview", "crawler"],
+  ["microsoftpreview/", "MicrosoftPreview", "microsoftpreview", "crawler"],
+  ["snap url preview service", "Snap URL Preview", "snap-url-preview", "crawler"],
+  ["keybasebot", "KeybaseBot", "keybasebot", "crawler"],
+  ["mastodon/", "Mastodon", "mastodon", "crawler"],
+  ["summalybot", "SummalyBot", "summalybot", "crawler"],
+  ["tiktokspider", "TikTokSpider", "tiktokspider", "crawler"],
+  ["nextcloud-server-crawler", "Nextcloud", "nextcloud", "crawler"],
+  ["nextcloud-news", "Nextcloud", "nextcloud", "crawler"],
+  ["wordpress/", "WordPress site", "wordpress-site", "crawler"],
+  ["google web preview", "Google Web Preview", "google-web-preview", "crawler"],
+  ["google-pagerenderer", "Google Web Preview", "google-web-preview", "crawler"],
+  ["google favicon", "Google Favicon", "google-favicon", "crawler"],
+  ["googleimageproxy", "GoogleImageProxy", "googleimageproxy", "crawler"],
+  ["google-cws", "Google-CWS", "google-cws", "crawler"],
+  ["google-pinpoint", "Google-Pinpoint", "google-pinpoint", "crawler"],
+  ["google-site-verification", "Google-Site-Verification", "google-site-verification", "crawler"],
+  ["googleassociationservice", "GoogleAssociationService", "googleassociationservice", "crawler"],
+  ["aasa-bot", "AASA-Bot", "aasa-bot", "crawler"],
+  ["apis-google", "APIs-Google", "apis-google", "crawler"],
+  ["duplexweb-google", "DuplexWeb-Google", "duplexweb-google", "crawler"],
+  ["google-xrawler", "google-xrawler", "google-xrawler", "crawler"],
+  ["google-physicalweb", "Google-PhysicalWeb", "google-physicalweb", "crawler"],
+  ["mediapartners-google", "Mediapartners-Google", "mediapartners-google", "crawler"],
+  ["google-adwords-instant", "Google Ads fetchers", "google-ads-landing", "crawler"],
+  ["google-display-ads-bot", "Google Ads fetchers", "google-ads-landing", "crawler"],
+  ["google-ads-conversions", "Google Ads fetchers", "google-ads-landing", "crawler"],
+  ["amazonadbot", "AmazonAdBot", "amazonadbot", "crawler"],
+  ["ias_crawler", "IAS crawler", "integral-ad-science", "crawler"],
+  ["safednsbot", "SafeDNSBot", "safednsbot", "crawler"],
+  ["curl/", "cURL", "curl", "tool"],
+  ["wget/", "Wget", "wget", "tool"],
+  ["libwww-perl", "libwww-perl", "libwww-perl", "tool"],
+  ["lwp-", "LWP", "lwp", "tool"],
+  ["httrack", "HTTrack", "httrack", "tool"],
+  ["wellknownbot", "WellknownBot", "wellknownbot", "crawler"],
+  ["sealkeeperbot", "SealKeeperBot", "sealkeeperbot", "crawler"],
+  ["webdecoysitehealth", "WebDecoySiteHealth", "webdecoysitehealth", "crawler"],
+  ["solvedearthlivenessbot", "SolvedEarthLivenessBot", "solvedearthlivenessbot", "crawler"],
+  ["truetierbot", "TrueTierBot", "truetierbot", "crawler"],
+  ["webdecoybot", "WebDecoyBot", "webdecoybot", "crawler"],
+  ["uptimerobot", "UptimeRobot", "uptimerobot", "crawler"],
+  ["pingdom", "Pingdom", "pingdom", "crawler"],
+  ["statuscake", "StatusCake", "statuscake", "crawler"],
+  ["betteruptime", "Better Uptime", "better-uptime", "crawler"],
+  ["datadog", "Datadog Synthetics", "datadog-synthetics", "crawler"],
+  ["newrelic", "New Relic", "newrelic", "crawler"],
+  ["site24x7", "Site24x7", "site24x7", "crawler"],
+  ["freshping", "Freshping", "freshping", "crawler"],
+  ["hetrixtools", "HetrixTools", "hetrixtools", "crawler"],
+  ["nodeping", "NodePing", "nodeping", "crawler"],
+  ["gtmetrix", "GTmetrix", "gtmetrix", "crawler"],
+  ["chrome-lighthouse", "Lighthouse", "chrome-lighthouse", "crawler"],
+  ["google page speed", "Lighthouse", "chrome-lighthouse", "crawler"],
+  ["google-structured-data-testing-tool", "Google Structured Data Testing Tool", "google-structured-data-testing-tool", "crawler"],
+  ["google search console", "Google Search Console", "google-search-console", "crawler"],
+  ["google-certificates-bridge", "Google-Certificates-Bridge", "google-certificates-bridge", "crawler"],
+  ["googlestackdrivermonitoring", "Google Cloud Monitoring", "google-cloud-monitoring", "crawler"],
+  ["appinsights", "Azure Application Insights", "azure-app-insights", "crawler"],
+  ["amazon route 53 health check service", "Route 53 Health Check", "route53-health-check", "crawler"],
+  ["ptst/", "WebPageTest", "webpagetest", "crawler"],
+  ["2ip bot", "2ip bot", "2ip-bot", "crawler"],
+  ["abevalbot", "ABEvalBot", "abevalbot", "crawler"],
+  ["hanaleibot", "HanaleiBot", "hanaleibot", "crawler"],
+  ["pomothy-bot", "Pomothy-Bot", "pomothy-bot", "crawler"],
+  ["openbeatbot", "OpenBeatBot", "openbeatbot", "crawler"],
+  ["andifeedbot", "AndiFeedBot", "andifeedbot", "crawler"],
+  ["librarianbot", "LibrarianBot", "librarianbot", "crawler"],
+  ["oursignal/", "oursignal", "oursignal", "crawler"],
+  ["feedly", "Feedly", "feedly", "crawler"],
+  ["livelapbot", "LivelapBot", "livelapbot", "crawler"],
+  ["feedspot", "Feedspot", "feedspot", "crawler"],
+  ["feedfetcher", "Feedfetcher-Google", "feedfetcher-google", "crawler"],
+  ["newsblur", "NewsBlur", "newsblur", "crawler"],
+  ["inoreader", "Inoreader", "inoreader", "crawler"],
+  ["theoldreader", "The Old Reader", "theoldreader", "crawler"],
+  ["feedbin", "Feedbin", "feedbin", "crawler"],
+  ["miniflux", "Miniflux", "miniflux", "crawler"],
+  ["freshrss", "FreshRSS", "freshrss", "crawler"],
+  ["commafeed", "CommaFeed", "commafeed", "crawler"],
+  ["googleproducer", "GoogleProducer", "google-producer", "crawler"],
+  ["feeder.co", "Feeder", "feeder-co", "crawler"],
+  ["rssbot/", "RSSBot", "rssbot", "crawler"],
+  ["hatena", "Hatena", "hatena", "crawler"],
+  ["newsai/", "newsai", "newsai", "crawler"],
+  ["boternitybot", "BOTERNITYBot", "boternitybot", "crawler"],
+  ["agentcensus-crawler", "agentcensus-crawler", "agentcensus-crawler", "crawler"],
+  ["speroll-adstxt-crawler", "Speroll-AdsTxt-Crawler", "speroll-adstxt-crawler", "crawler"],
+  ["domainmetadatabot", "DomainMetaDataBot", "domainmetadatabot", "crawler"],
+  ["webatlabot", "webatlabot", "webatlabot", "crawler"],
+  ["astraciabot", "AstraciaBot", "astraciabot", "crawler"],
+  ["kaupr/", "Kaupr", "kaupr", "crawler"],
+  ["stratadb-bot", "StrataDB-Bot", "stratadb-bot", "crawler"],
+  ["quantcastbot", "Quantcastbot", "quantcastbot", "crawler"],
+  ["chainofsalebot", "chainofsalebot", "chainofsalebot", "crawler"],
+  ["stackscopebot", "StackScopeBot", "stackscopebot", "crawler"],
+  ["ousanbot", "OusanBot", "ousanbot", "crawler"],
+  ["techleadsbot", "TechLeadsBot", "techleadsbot", "crawler"],
+  ["hiddentiesresearchbot", "HiddenTiesResearchBot", "hiddentiesresearchbot", "crawler"],
+  ["trustedbypeople", "TrustedByPeople.com Bot", "trustedbypeoplebot", "crawler"],
+  ["launchmicbot", "LaunchMicBot", "launchmicbot", "crawler"],
+  ["uncoveredlistbot", "UncoveredListBot", "uncoveredlistbot", "crawler"],
+  ["zoominfobot", "ZoominfoBot", "zoominfobot", "crawler"],
+  ["solvedearthpricebot", "SolvedEarthPriceBot", "solvedearthpricebot", "crawler"],
+  ["opensourcefinderbot", "OpenSourceFinderBot", "opensourcefinderbot", "crawler"],
+  ["tphotobot", "tphotobot", "tphotobot", "crawler"],
+  ["bangobot", "BangoBot", "bangobot", "crawler"],
+  ["kamatabot", "KamataBot", "kamatabot", "crawler"],
+  ["boehmbot", "BoehmBot", "boehmbot", "crawler"],
+  ["pipericbot", "PipericBot", "pipericbot", "crawler"],
+  ["pandalytics", "Pandalytics", "pandalytics", "crawler"],
+  ["spiderling", "SpiderLing", "spiderling", "crawler"],
+  ["sketchengine", "SpiderLing", "spiderling", "crawler"],
+  ["netapi/", "NetAPI Bot", "netapi", "crawler"],
+  ["anticlonebot", "AntiCloneBot", "anticlonebot", "crawler"],
+  ["terncrawler", "TernCrawler", "terncrawler", "crawler"],
+  ["diffbot", "Diffbot", "diffbot", "crawler"],
+  ["import.io", "Import.io", "import-io", "crawler"],
+  ["brightdata", "Bright Data", "bright-data", "crawler"],
+  ["luminati", "Bright Data", "bright-data", "crawler"],
+  ["brightbot", "Brightbot", "brightbot", "crawler"],
+  ["cloudflarebrowserrenderingcrawler", "Cloudflare Browser Rendering Crawler", "cloudflare-crawl", "crawler"],
+  ["ev-crawler", "ev-crawler", "ev-crawler", "crawler"],
+  ["oxylabs", "Oxylabs", "oxylabs", "crawler"],
+  ["scrapingbee", "ScrapingBee", "scrapingbee", "crawler"],
+  ["scrapingant", "ScrapingAnt", "scrapingant", "crawler"],
+  ["zyte", "Zyte", "zyte", "crawler"],
+  ["scrapinghub", "Zyte", "zyte", "crawler"],
+  ["apify", "Apify", "apify", "crawler"],
+  ["crawlbase", "Crawlbase", "crawlbase", "crawler"],
+  ["webscrapingapi", "WebScrapingAPI", "webscrapingapi", "crawler"],
+  ["firecrawlagent", "Firecrawl", "firecrawl", "crawler"],
+  ["crawlspace", "Crawlspace", "crawlspace", "crawler"],
+  ["imagesiftbot", "ImagesiftBot", "imagesiftbot", "crawler"],
+  ["dataprovider.com", "Dataprovider.com", "dataprovider", "crawler"],
+  ["mixrankbot", "MixrankBot", "mixrankbot", "crawler"],
+  ["domaincrawler", "DomainCrawler", "domaincrawler", "crawler"],
+  ["linkfluence", "Linkfluence", "linkfluence", "crawler"],
+  ["ubermetrics-technologies.com", "Ubermetrics", "ubermetrics", "crawler"],
+  ["um-ln/", "Ubermetrics", "ubermetrics", "crawler"],
+  ["mediatoolkitbot", "Mediatoolkitbot", "mediatoolkitbot", "crawler"],
+  ["collection@infegy.com", "Infegy", "infegy", "crawler"],
+  ["storygizebot", "StorygizeBot", "storygizebot", "crawler"],
+  ["aihitbot", "aiHitBot", "aihitbot", "crawler"],
+  ["turnitin", "TurnitinBot", "turnitinbot", "crawler"],
+  ["primalbot", "Primalbot", "primalbot", "crawler"],
+  ["gluten free crawler", "Gluten Free Crawler", "gluten-free-crawler", "crawler"],
+  ["linkup-user", "Linkup-User", "linkup-user", "crawler"],
+  ["harkbot", "HarkBot", "harkbot", "crawler"],
+  ["andi-user", "Andi-User", "andi-user", "crawler"],
+  ["chatgpt-user", "ChatGPT-User", "chatgpt-user", "crawler"],
+  ["perplexity-user", "Perplexity-User", "perplexity-user", "crawler"],
+  ["mistralai-user", "MistralAI-User", "mistralai-user", "crawler"],
+  ["exauser", "ExaUser", "exauser", "crawler"],
+  ["shap-user", "Shap-User", "shap-user", "crawler"],
+  ["meta-externalfetcher", "Meta-ExternalFetcher", "meta-externalfetcher", "crawler"],
+  ["gemini-deep-research", "Gemini-Deep-Research", "gemini-deep-research", "crawler"],
+  ["copilot", "Microsoft Copilot", "copilot", "crawler"],
+  ["cortana", "Cortana", "cortana", "crawler"],
+  ["siri", "Siri", "siri", "crawler"],
+  ["kimi-user", "Kimi-User", "kimi-user", "crawler"],
+  ["keenable-user", "Keenable-User", "keenable-user", "crawler"],
+  ["elevenlabsbot", "ElevenlabsBot", "elevenlabsbot", "crawler"],
+  ["klaviyoaibot", "KlaviyoAIBot", "klaviyoaibot", "crawler"],
+  ["google-notebooklm", "Google-NotebookLM", "google-notebooklm", "crawler"],
+  ["google-gemininotebook", "Google-NotebookLM", "google-notebooklm", "crawler"]
+];
+
+// ../clearance-worker/src/route-resolution.ts
+var TRUST_RANK = {
+  "attested-human": 2,
+  "human-likely": 1,
+  clean: 0
+};
+function rank(grade2) {
+  return TRUST_RANK[grade2 ?? ""] ?? 0;
+}
+function grade(r) {
+  return r > 0 ? Object.keys(TRUST_RANK).find((g) => TRUST_RANK[g] === r) ?? "" : "";
+}
+function normalizeMatchPath(s) {
+  s = decodePercentAscii(s);
+  s = cleanSlashesAndDots(s);
+  return s.toLowerCase();
+}
+function decodePercentAscii(s) {
+  for (let i = 0; i < 4; i++) {
+    const next = decodePercentAsciiOnce(s);
+    if (next === s) break;
+    s = next;
+  }
+  return s;
+}
+function decodePercentAsciiOnce(s) {
+  if (!s.includes("%")) return s;
+  let out = "";
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === "%" && i + 2 < s.length) {
+      const hi = unhexNibble(s.charCodeAt(i + 1));
+      const lo = unhexNibble(s.charCodeAt(i + 2));
+      if (hi >= 0 && lo >= 0) {
+        const v = hi << 4 | lo;
+        if (v < 128) {
+          out += String.fromCharCode(v);
+          i += 2;
+          continue;
+        }
+      }
+    }
+    out += s[i];
+  }
+  return out;
+}
+function unhexNibble(c) {
+  if (c >= 48 && c <= 57) return c - 48;
+  if (c >= 97 && c <= 102) return c - 97 + 10;
+  if (c >= 65 && c <= 70) return c - 65 + 10;
+  return -1;
+}
+function cleanSlashesAndDots(s) {
+  if (s === "") return s;
+  const hadTrailing = s.length > 1 && s[s.length - 1] === "/";
+  const stack = [];
+  for (const p of s.split("/")) {
+    if (p === "" || p === ".") continue;
+    if (p === "..") {
+      if (stack.length > 0) stack.pop();
+      continue;
+    }
+    stack.push(p);
+  }
+  let res = "/" + stack.join("/");
+  if (hadTrailing && res !== "/") res += "/";
+  return res;
+}
+function patternMatches(path, pattern) {
+  const np = normalizeMatchPath(path);
+  const pat = normalizeMatchPath(pattern);
+  if (pat.endsWith("/*")) {
+    const base = pat.slice(0, -2);
+    if (base === "") return true;
+    return np === base || np.startsWith(base + "/");
+  }
+  return np === pat;
+}
+function specificity(pattern) {
+  return pattern.endsWith("/*") ? pattern.length - 2 : 1 << 20;
+}
+function resolveRoute(path, rules, siteMode) {
+  const strictest = /* @__PURE__ */ new Map();
+  const enforcing = /* @__PURE__ */ new Set();
+  const covering = [];
+  const excepting = [];
+  const refuses = /* @__PURE__ */ new Map();
+  const refusedUnion = (already, patterns) => {
+    const set = new Set(already);
+    for (const p of patterns) for (const b of refuses.get(p) ?? []) set.add(b);
+    return set.size === 0 ? void 0 : [...set].sort();
+  };
+  const preview = (pattern, requiredTrust, refused2) => refused2 ? { pattern, required_trust: requiredTrust, refused_behaviors: refused2 } : { pattern, required_trust: requiredTrust };
+  for (const r of rules) {
+    if (!patternMatches(path, r.pattern)) continue;
+    if ((r.exceptions ?? []).some((e) => patternMatches(path, e))) {
+      excepting.push(r.pattern);
+      continue;
+    }
+    const seen = strictest.get(r.pattern);
+    if (seen === void 0) covering.push(r.pattern);
+    const tr = rank(r.min_trust);
+    if (seen === void 0 || tr > seen) strictest.set(r.pattern, tr);
+    if (r.mode !== "monitor") enforcing.add(r.pattern);
+    for (const b of r.refuse_behaviors ?? []) {
+      if (!refuses.has(r.pattern)) refuses.set(r.pattern, /* @__PURE__ */ new Set());
+      refuses.get(r.pattern)?.add(b);
+    }
+  }
+  const previews = [];
+  if (covering.length === 0) {
+    let exceptedBy = "";
+    for (const p of excepting) {
+      if (exceptedBy === "" || specificity(p) > specificity(exceptedBy)) exceptedBy = p;
+    }
+    return {
+      covering,
+      deciding_mode: "",
+      attributed: "",
+      required_trust: "",
+      requirement_source: "",
+      previews,
+      excepted_by: exceptedBy,
+      refused_behaviors: []
+    };
+  }
+  covering.sort((a, b) => specificity(b) - specificity(a));
+  const siteMonitors = siteMode === "monitor";
+  let deciding = covering.filter((p) => enforcing.has(p));
+  let decidingMode = siteMonitors ? "monitor" : "enforce";
+  if (deciding.length === 0) {
+    if (!siteMonitors) {
+      for (const p of covering) previews.push(preview(p, grade(strictest.get(p) ?? 0), refusedUnion([], [p])));
+    }
+    deciding = covering;
+    decidingMode = "monitor";
+  }
+  let best = 0;
+  let source = "";
+  for (const p of deciding) {
+    const r = strictest.get(p) ?? 0;
+    if (r > best) {
+      best = r;
+      source = p;
+    }
+  }
+  const refused = refusedUnion([], deciding) ?? [];
+  if (decidingMode === "enforce") {
+    for (const p of covering) {
+      if (enforcing.has(p)) continue;
+      previews.push(preview(p, grade(Math.max(best, strictest.get(p) ?? 0)), refusedUnion(refused, [p])));
+    }
+  }
+  return {
+    covering,
+    deciding_mode: decidingMode,
+    attributed: deciding[0],
+    required_trust: grade(best),
+    requirement_source: source,
+    previews,
+    excepted_by: "",
+    refused_behaviors: refused
+  };
+}
+
+// ../clearance-worker/src/monitor-policy.ts
+function simulate(policy, s) {
+  const result = (reason, winner = "", would_block = false) => ({
+    mode: "monitor",
+    reason,
+    winner,
+    would_block
+  });
+  if (s.mandatory) return result("mandatory restriction", "", true);
+  if (policy.version !== 1 || policy.mapping !== 1) return result("unsupported");
+  if (!s.path.startsWith("/")) return result("path unavailable");
+  for (const e of policy.entries) {
+    if (!patternMatches(s.path, e.pattern) || !e.members.includes(s.identity)) continue;
+    if (e.method !== "*" && e.method !== s.method) continue;
+    if (e.verified && s.trust !== "verified") continue;
+    return result(e.verified ? "verified identity" : "category", e.id, e.action === "would_block");
+  }
+  return result("no match");
 }
 
 // ../clearance-worker/src/llm-platforms.generated.ts
@@ -1280,170 +1995,6 @@ function combineAgentIdentity(wba, poppy) {
   return { status: "none" };
 }
 
-// ../clearance-worker/src/route-resolution.ts
-var TRUST_RANK = {
-  "attested-human": 2,
-  "human-likely": 1,
-  clean: 0
-};
-function rank(grade2) {
-  return TRUST_RANK[grade2 ?? ""] ?? 0;
-}
-function grade(r) {
-  return r > 0 ? Object.keys(TRUST_RANK).find((g) => TRUST_RANK[g] === r) ?? "" : "";
-}
-function normalizeMatchPath(s) {
-  s = decodePercentAscii(s);
-  s = cleanSlashesAndDots(s);
-  return s.toLowerCase();
-}
-function decodePercentAscii(s) {
-  for (let i = 0; i < 4; i++) {
-    const next = decodePercentAsciiOnce(s);
-    if (next === s) break;
-    s = next;
-  }
-  return s;
-}
-function decodePercentAsciiOnce(s) {
-  if (!s.includes("%")) return s;
-  let out = "";
-  for (let i = 0; i < s.length; i++) {
-    if (s[i] === "%" && i + 2 < s.length) {
-      const hi = unhexNibble(s.charCodeAt(i + 1));
-      const lo = unhexNibble(s.charCodeAt(i + 2));
-      if (hi >= 0 && lo >= 0) {
-        const v = hi << 4 | lo;
-        if (v < 128) {
-          out += String.fromCharCode(v);
-          i += 2;
-          continue;
-        }
-      }
-    }
-    out += s[i];
-  }
-  return out;
-}
-function unhexNibble(c) {
-  if (c >= 48 && c <= 57) return c - 48;
-  if (c >= 97 && c <= 102) return c - 97 + 10;
-  if (c >= 65 && c <= 70) return c - 65 + 10;
-  return -1;
-}
-function cleanSlashesAndDots(s) {
-  if (s === "") return s;
-  const hadTrailing = s.length > 1 && s[s.length - 1] === "/";
-  const stack = [];
-  for (const p of s.split("/")) {
-    if (p === "" || p === ".") continue;
-    if (p === "..") {
-      if (stack.length > 0) stack.pop();
-      continue;
-    }
-    stack.push(p);
-  }
-  let res = "/" + stack.join("/");
-  if (hadTrailing && res !== "/") res += "/";
-  return res;
-}
-function patternMatches(path, pattern) {
-  const np = normalizeMatchPath(path);
-  const pat = normalizeMatchPath(pattern);
-  if (pat.endsWith("/*")) {
-    const base = pat.slice(0, -2);
-    if (base === "") return true;
-    return np === base || np.startsWith(base + "/");
-  }
-  return np === pat;
-}
-function specificity(pattern) {
-  return pattern.endsWith("/*") ? pattern.length - 2 : 1 << 20;
-}
-function resolveRoute(path, rules, siteMode) {
-  const strictest = /* @__PURE__ */ new Map();
-  const enforcing = /* @__PURE__ */ new Set();
-  const covering = [];
-  const excepting = [];
-  const refuses = /* @__PURE__ */ new Map();
-  const refusedUnion = (already, patterns) => {
-    const set = new Set(already);
-    for (const p of patterns) for (const b of refuses.get(p) ?? []) set.add(b);
-    return set.size === 0 ? void 0 : [...set].sort();
-  };
-  const preview = (pattern, requiredTrust, refused2) => refused2 ? { pattern, required_trust: requiredTrust, refused_behaviors: refused2 } : { pattern, required_trust: requiredTrust };
-  for (const r of rules) {
-    if (!patternMatches(path, r.pattern)) continue;
-    if ((r.exceptions ?? []).some((e) => patternMatches(path, e))) {
-      excepting.push(r.pattern);
-      continue;
-    }
-    const seen = strictest.get(r.pattern);
-    if (seen === void 0) covering.push(r.pattern);
-    const tr = rank(r.min_trust);
-    if (seen === void 0 || tr > seen) strictest.set(r.pattern, tr);
-    if (r.mode !== "monitor") enforcing.add(r.pattern);
-    for (const b of r.refuse_behaviors ?? []) {
-      if (!refuses.has(r.pattern)) refuses.set(r.pattern, /* @__PURE__ */ new Set());
-      refuses.get(r.pattern)?.add(b);
-    }
-  }
-  const previews = [];
-  if (covering.length === 0) {
-    let exceptedBy = "";
-    for (const p of excepting) {
-      if (exceptedBy === "" || specificity(p) > specificity(exceptedBy)) exceptedBy = p;
-    }
-    return {
-      covering,
-      deciding_mode: "",
-      attributed: "",
-      required_trust: "",
-      requirement_source: "",
-      previews,
-      excepted_by: exceptedBy,
-      refused_behaviors: []
-    };
-  }
-  covering.sort((a, b) => specificity(b) - specificity(a));
-  const siteMonitors = siteMode === "monitor";
-  let deciding = covering.filter((p) => enforcing.has(p));
-  let decidingMode = siteMonitors ? "monitor" : "enforce";
-  if (deciding.length === 0) {
-    if (!siteMonitors) {
-      for (const p of covering) previews.push(preview(p, grade(strictest.get(p) ?? 0), refusedUnion([], [p])));
-    }
-    deciding = covering;
-    decidingMode = "monitor";
-  }
-  let best = 0;
-  let source = "";
-  for (const p of deciding) {
-    const r = strictest.get(p) ?? 0;
-    if (r > best) {
-      best = r;
-      source = p;
-    }
-  }
-  const refused = refusedUnion([], deciding) ?? [];
-  if (decidingMode === "enforce") {
-    for (const p of covering) {
-      if (enforcing.has(p)) continue;
-      previews.push(preview(p, grade(Math.max(best, strictest.get(p) ?? 0)), refusedUnion(refused, [p])));
-    }
-  }
-  return {
-    covering,
-    deciding_mode: decidingMode,
-    attributed: deciding[0],
-    required_trust: grade(best),
-    requirement_source: source,
-    previews,
-    excepted_by: "",
-    refused_behaviors: refused
-  };
-}
-
 // ../clearance-worker/src/bot-behaviors.ts
 var BOT_BEHAVIOR_OTHER = "other";
 var BEHAVIOR_BY_CATEGORY = {
@@ -1502,11 +2053,11 @@ function decide(gate2, need, refused = []) {
   }
   return { pass: gate2.pass, label: gate2.label };
 }
-async function evaluate(request, config2, platform) {
+async function evaluate(request, config2, platform, onVerified) {
   const path = new URL(request.url).pathname;
   const route = resolveRoute(path, routeRules(config2), config2.mode);
   const mode = route.deciding_mode || config2.mode;
-  const found = await gate(request, config2, platform, route.covering.length > 0, route.excepted_by !== "");
+  const found = await gate(request, config2, platform, route.covering.length > 0, route.excepted_by !== "", onVerified);
   const behavior = found.behavior ?? "";
   const actual = decide(found, route.required_trust, route.refused_behaviors);
   const pattern = actual.label === "excepted" ? route.excepted_by : actual.label === "unscoped" ? "" : route.attributed;
@@ -1528,12 +2079,12 @@ async function evaluate(request, config2, platform) {
     credentialUsed: found.credentialUsed ?? ""
   };
 }
-async function gate(request, config2, platform, covered, excepted) {
+async function gate(request, config2, platform, covered, excepted, onVerified) {
   const presented = await machineCredential(request, config2, platform);
   if (presented.grants) {
     return { pass: true, label: "machine", credentialUsed: presented.id };
   }
-  const rest = await gateChecks(request, config2, platform, covered, excepted);
+  const rest = await gateChecks(request, config2, platform, covered, excepted, onVerified);
   return presented.outsideReach ? { ...rest, outsideReach: presented.outsideReach } : rest;
 }
 async function machineCredential(request, config2, platform) {
@@ -1552,14 +2103,16 @@ async function machineCredential(request, config2, platform) {
   }
   return { grants: false, id: "", outsideReach: claims.sub };
 }
-async function gateChecks(request, config2, platform, covered, excepted) {
+async function gateChecks(request, config2, platform, covered, excepted, onVerified) {
   const botCategory = await platform.verifiedBotCategory(request, covered) || "";
   const crawler = botCategory ? { behavior: behaviorForCategory(botCategory), exempted: false } : void 0;
+  const signed = onVerified ? await verifyAgentIdentity(request, config2.signed_agents, config2.poppy_agents) : void 0;
+  if (signed?.status === "verified") onVerified?.(signed.name);
   if (botCategory && exemptsCategory(botCategory, config2)) {
     const behavior = behaviorForCategory(botCategory);
     return { pass: true, label: "verified-bot", behavior, crawler: { behavior, exempted: true } };
   }
-  const agent = await verifyAgentIdentity(request, config2.signed_agents, config2.poppy_agents);
+  const agent = signed ?? await verifyAgentIdentity(request, config2.signed_agents, config2.poppy_agents);
   if (agent.status === "verified" && exemptsAgent(agent.category, config2)) {
     return { pass: true, label: "signed-agent", behavior: agentBehavior(agent.category), crawler: { behavior: agentBehavior(agent.category), exempted: true } };
   }
@@ -1696,6 +2249,160 @@ function bytesOf(bin) {
   const out = new Uint8Array(new ArrayBuffer(bin.length));
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
+}
+
+// ../clearance-worker/src/host.ts
+function normalizeHost(host) {
+  if (typeof host !== "string") return "";
+  const h = host.trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
+  return h.length > 0 && h.length <= 253 ? h : "";
+}
+
+// ../clearance-worker/src/agent-delivery.ts
+var groupTools = /* @__PURE__ */ new Set(["scrapy", "playwright", "puppeteer", "selenium"]);
+var excludedTools = new Set(
+  AGENTS2.filter((a) => a[3] === "tool" && !groupTools.has(a[2])).map((a) => a[2])
+);
+var slots = /* @__PURE__ */ new Map();
+async function exchange(reporter, target, applied) {
+  const res = await fetch(reporter.apiBase.replace(/\/+$/, "") + "/api/v1/clearance/agent-policy", {
+    method: "POST",
+    redirect: "error",
+    signal: AbortSignal.timeout(3e3),
+    headers: { "content-type": "application/json", "x-wd-sensor-key": reporter.sensorKey },
+    body: JSON.stringify({ ...target, applied })
+  });
+  if (!res.ok) throw new Error("Agent policy unavailable");
+  return res;
+}
+async function validate(r, target, previous) {
+  const { artifact, proof } = r;
+  if (!Object.entries(target).every(([k, v]) => r.target[k] === v) || !["monitor", "enforce"].includes(proof.mode) || !Number.isSafeInteger(proof.revision) || proof.revision < 1 || !Number.isSafeInteger(proof.issued) || !/^[a-f0-9]{64}$/.test(proof.ticket) || previous && (proof.revision < previous.proof.revision || proof.revision === previous.proof.revision && proof.hash !== previous.proof.hash) || artifact.version !== 1 || artifact.mapping !== 1 || !Array.isArray(artifact.entries) || artifact.entries.length > 128)
+    return false;
+  for (const e of artifact.entries) {
+    if (typeof e.id !== "string" || typeof e.pattern !== "string" || e.pattern.length > 512 || e.pattern.includes("*") && !e.pattern.endsWith("/*") || normalizeMatchPath(e.pattern) !== e.pattern || !/^[a-z][a-z0-9_-]{0,39}$/.test(e.id) || !/^\/[a-z0-9_./-]*\*?$/.test(e.pattern) || !["*", "GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE", "CONNECT"].includes(
+      e.method
+    ) || !["observe", "would_block"].includes(e.action) || !Array.isArray(e.members) || !e.members.length || !e.verified && (e.action === "observe" || e.members.some((id) => excludedTools.has(id))) || !e.members.every((id) => typeof id === "string" && id.length > 0) || (e.verified ? e.members.length !== 1 || e.members[0] !== e.verified || e.category !== void 0 : !e.category))
+      return false;
+  }
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(artifact)));
+  return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("") === proof.hash;
+}
+async function refresh(slot, reporter, target, ready) {
+  let cache2;
+  try {
+    cache2 = globalThis.caches?.default;
+  } catch {
+  }
+  const url = "https://wd-agent-policy.invalid/" + encodeURIComponent(JSON.stringify([reporter.apiBase, target]));
+  if (!slot.current && cache2) {
+    try {
+      const saved = await cache2.match(url);
+      if (saved) {
+        const release = await saved.json();
+        if (await validate(release, target)) {
+          slot.current = release;
+          ready();
+        }
+      }
+    } catch {
+    }
+  }
+  try {
+    const res = await exchange(reporter, target);
+    const release = await res.json();
+    if (await validate(release, target, slot.current)) {
+      slot.current = release;
+      ready();
+      await cache2?.put(
+        url,
+        new Response(JSON.stringify(release), { headers: { "cache-control": "max-age=86400" } })
+      );
+    }
+  } catch {
+  }
+}
+var COLD_BUDGET_MS = 50;
+function startRefresh(slot, reporter, target, waitUntil) {
+  slot.next = Date.now() + 6e4;
+  slot.refreshing = true;
+  let ready = () => {
+  };
+  if (!slot.current) {
+    slot.cold = new Promise((resolve) => {
+      const timer = setTimeout(() => ready(), COLD_BUDGET_MS);
+      ready = () => {
+        clearTimeout(timer);
+        slot.cold = void 0;
+        resolve();
+      };
+    });
+  }
+  const task = refresh(slot, reporter, target, ready).finally(() => {
+    slot.refreshing = false;
+    ready();
+  });
+  try {
+    waitUntil?.(task);
+  } catch {
+  }
+}
+async function evaluateWithPolicy(request, config2, platform, reporter, runtime, waitUntil) {
+  const property = config2.scope?.property_id;
+  const host = normalizeHost(new URL(request.url).hostname);
+  if (!property || config2.scope?.basis !== "host" || !host || !reporter.scannerId || !reporter.sensorKey || !reporter.bundleVersion || reporter.bundleVersion.startsWith("__")) {
+    return evaluate(request, config2, platform);
+  }
+  const target = {
+    organization_id: platform.siteKey,
+    property_id: property,
+    scanner_id: reporter.scannerId,
+    host,
+    runtime,
+    build: reporter.bundleVersion
+  };
+  const key = JSON.stringify([reporter.apiBase, target]);
+  let slot = slots.get(key);
+  if (!slot && config2.agent_policy_available !== true) return evaluate(request, config2, platform);
+  if (!slot) {
+    slot = { next: 0 };
+    slots.set(key, slot);
+    if (slots.size > 64) slots.delete(slots.keys().next().value);
+  }
+  if (Date.now() >= slot.next && !slot.refreshing) startRefresh(slot, reporter, target, waitUntil);
+  if (!slot.current && slot.cold) await slot.cold;
+  const active = slot.current;
+  if (!active) return evaluate(request, config2, platform);
+  let verified = "";
+  const verdict = await evaluate(request, config2, platform, (name) => {
+    verified = name;
+  });
+  const ua = (request.headers.get("user-agent") || "").toLowerCase();
+  const ids = new Set(AGENTS2.filter((a) => a[1] === verified).map((a) => a[2]));
+  const identity = ids.size === 1 ? [...ids][0] : AGENTS2.find((a) => ua.includes(a[0]))?.[2];
+  const decision = simulate(active.artifact, {
+    identity: identity ?? "",
+    trust: ids.size === 1 ? "verified" : "claimed",
+    method: request.method,
+    path: new URL(request.url).pathname
+  });
+  const mode = active.proof.mode === "enforce" && verdict.mode === "enforce" ? "enforce" : "monitor";
+  if (decision.would_block && verdict.label !== "machine" && // An outage may waive missing clearance, but never a separate explicit refusal.
+  (verdict.pass || mode === "enforce" && outagePassApplies(verdict))) {
+    verdict.pass = false;
+    verdict.label = "crawler-refused";
+    verdict.mode = mode;
+    verdict.behavior = "";
+    verdict.pattern = active.artifact.entries.find((e) => e.id === decision.winner).pattern;
+  }
+  if (waitUntil && slot.current === active && config2.mode === active.proof.mode && slot.reported !== active.proof.issued) {
+    try {
+      waitUntil(exchange(reporter, target, active.proof).catch(() => void 0));
+      slot.reported = active.proof.issued;
+    } catch {
+    }
+  }
+  return verdict;
 }
 
 // ../clearance-worker/src/outage-pass.ts
@@ -1915,7 +2622,7 @@ function backoffFor(res) {
 }
 async function getConfig(env, host) {
   const now = Date.now();
-  const key = host;
+  const key = JSON.stringify([env.apiBase, env.siteKey, env.propertyId, host]);
   const cached = configCache.get(key);
   if (cached && now - cached.at < CONFIG_TTL_MS) {
     return cached.config;
@@ -2197,13 +2904,6 @@ ${DEVICE_FP_JS}
 </html>`;
 }
 
-// ../clearance-worker/src/host.ts
-function normalizeHost(host) {
-  if (typeof host !== "string") return "";
-  const h = host.trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
-  return h.length > 0 && h.length <= 253 ? h : "";
-}
-
 // ../clearance-worker/src/capabilities.ts
 var VALIDATOR_CAPABILITIES = [
   "route_min_trust",
@@ -2215,7 +2915,8 @@ var VALIDATOR_CAPABILITIES = [
   "route_refusals",
   "crawler_behavior",
   "ai_referrals",
-  "credential_usage"
+  "credential_usage",
+  "agent_policy_v1_groups_v1_worker"
 ];
 
 // ../clearance-worker/src/telemetry.ts
@@ -2474,7 +3175,8 @@ var NETLIFY_VALIDATOR_CAPABILITIES = [
   "bot_verification_rdns",
   "crawler_behavior",
   "ai_referrals",
-  "credential_usage"
+  "credential_usage",
+  "agent_policy_v1_groups_v1_netlify"
 ];
 
 // ../clearance-lambda/src/verified-bots.ts
@@ -2602,12 +3304,20 @@ async function runGate(request, context, env) {
       return handleOutage(request, { apiBase: env.ingest, siteKey: env.siteKey, sensorKey: env.sensorKey, host: requestHost });
     }
     if (!config2) return void 0;
-    let verdict = await evaluate(request, config2, {
+    const reporter = {
+      siteKey: env.siteKey,
+      apiBase: env.ingest,
+      scannerId: env.scannerId,
+      sensorKey: env.sensorKey,
+      bundleVersion: env.version,
+      capabilities: NETLIFY_VALIDATOR_CAPABILITIES
+    };
+    let verdict = await evaluateWithPolicy(request, config2, {
       siteKey: env.siteKey,
       // Netlify verifies crawlers itself, and pays a DNS round trip for the
       // answer, so it is asked for only where it can change one (#1187).
       verifiedBotCategory: (req, covered) => verifiedBotCategory(context.ip ?? "", req.headers.get("user-agent") ?? "", covered)
-    });
+    }, reporter, "netlify", context.waitUntil?.bind(context));
     if (outagePassApplies(verdict)) {
       const pass = readCookie(request.headers.get("cookie") ?? "", OUTAGE_COOKIE);
       if (pass && await verifyPass(pass, env.sensorKey, requestHost, request.headers.get("user-agent") ?? "", Date.now())) {
@@ -2620,14 +3330,7 @@ async function runGate(request, context, env) {
       // including fields added after this call was written (#1197).
       verdict,
       url.hostname,
-      {
-        siteKey: env.siteKey,
-        apiBase: env.ingest,
-        scannerId: env.scannerId,
-        sensorKey: env.sensorKey,
-        bundleVersion: env.version,
-        capabilities: NETLIFY_VALIDATOR_CAPABILITIES
-      },
+      reporter,
       { waitUntil: (p) => context.waitUntil?.(p) },
       Date.now()
     );
@@ -2653,7 +3356,7 @@ async function forwardWithVerdict(request, context, verdict) {
 }
 
 // src/sensor/build.ts
-var BUILD = "netlify-8bc38d75aaaa";
+var BUILD = "netlify-8b69d0450e3e";
 
 // src/sensor/entry.ts
 var DEFAULT_INGEST = "https://in.webdecoy.com";

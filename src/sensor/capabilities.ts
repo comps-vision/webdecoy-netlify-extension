@@ -26,4 +26,5 @@ export const NETLIFY_VALIDATOR_CAPABILITIES: readonly string[] = [
   'crawler_behavior',
   'ai_referrals',
   'credential_usage',
+  'agent_policy_v1_groups_v1_netlify',
 ];
