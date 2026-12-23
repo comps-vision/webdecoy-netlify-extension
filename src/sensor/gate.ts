@@ -140,7 +140,7 @@ export async function runGate(
     if (verdict.pass || verdict.mode !== 'enforce') {
       return forwardWithVerdict(request, context, verdict.label);
     }
-    return challenge(request, env.ingest, env.siteKey, verdict.label);
+    return challenge(request, env.ingest, env.siteKey, verdict.label, undefined, verdict.challengeMinimum);
   } catch {
     // Fail open, always.
     return undefined;

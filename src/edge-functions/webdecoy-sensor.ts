@@ -46,7 +46,10 @@ var AGENTS = [
   ["sbintuitionsbot", "SBIntuitionsBot", "sbintuitionsbot", "crawler"],
   ["clueweb-crawler", "ClueWeb-Crawler", "clueweb-crawler", "crawler"],
   ["icc-crawler", "ICC-Crawler", "icc-crawler", "crawler"],
+  ["mirendilbot", "MirendilBot", "mirendilbot", "crawler"],
   ["freeserpaibot", "FreeSerpAIBot", "freeserpaibot", "crawler"],
+  ["queritbot", "QueritBot", "queritbot", "crawler"],
+  ["querit-searchbot", "Querit-SearchBot", "querit-searchbot", "crawler"],
   ["aiwebindex/", "AIWebIndex", "aiwebindex", "crawler"],
   ["dulenobot", "dulenobot", "dulenobot", "crawler"],
   ["secureaibot", "SecureAIBot", "secureaibot", "crawler"],
@@ -135,6 +138,8 @@ var AGENTS = [
   ["deepseek-harness", "deepseek-harness", "deepseek-harness", "crawler"],
   ["agentdrivesagent/", "AgentDrivesAgent", "agentdrivesagent", "crawler"],
   ["toweyabot", "ToweyaBot", "toweyabot", "crawler"],
+  ["kyprosabot", "KyprosaBot", "kyprosabot", "crawler"],
+  ["newshuntbot", "NewsHuntBot", "newshuntbot", "crawler"],
   ["bertinabot", "BertinaBot", "bertinabot", "crawler"],
   ["aprycobot", "AprycoBot", "aprycobot", "crawler"],
   ["seekportbot", "SeekportBot", "seekportbot", "crawler"],
@@ -192,6 +197,8 @@ var AGENTS = [
   ["semanticscholarbot", "SemanticScholarBot", "semanticscholarbot", "crawler"],
   ["ntentbot", "NTENTbot", "ntentbot", "crawler"],
   ["geotrus/", "GEOTrus", "geotrus", "crawler"],
+  ["halobot/", "HaloBot", "halobot", "crawler"],
+  ["listiclemarketbot", "ListicleMarketBot", "listiclemarketbot", "crawler"],
   ["hypefactors.com", "Buck", "buck", "crawler"],
   ["vercatus/", "Vercatus", "vercatus", "crawler"],
   ["blexbot", "BLEXBot", "blexbot", "crawler"],
@@ -244,6 +251,8 @@ var AGENTS = [
   ["iisec.ac.jp", "IISEC research scanner", "iisec", "crawler"],
   ["merchantsecurityscanner", "MerchantSecurityScanner", "merchantsecurityscanner", "crawler"],
   ["tldwpbot", "TLDWPBot", "tldwpbot", "crawler"],
+  ["tldwptechbot", "TLDWPTechBot", "tldwptechbot", "crawler"],
+  ["forestengine/", "ForestEngine", "forestengine", "crawler"],
   ["bitsightbot", "BitSightBot", "bitsightbot", "crawler"],
   ["l9scan", "LeakIX", "leakix", "crawler"],
   ["modatscanner", "ModatScanner", "modatscanner", "crawler"],
@@ -313,6 +322,7 @@ var AGENTS = [
   ["heritrix", "Heritrix", "heritrix", "crawler"],
   ["brozzler", "Brozzler", "brozzler", "crawler"],
   ["leikibot", "Leikibot", "leikibot", "crawler"],
+  ["dvbot/", "DVbot", "dvbot", "crawler"],
   ["peer39_crawler", "Peer39", "peer39-crawler", "crawler"],
   ["qcbot/", "QUIC.cloud Bot", "qcbot", "crawler"],
   ["akkoma ", "Akkoma", "akkoma", "crawler"],
@@ -441,6 +451,16 @@ var AGENTS = [
   ["domainmetadatabot", "DomainMetaDataBot", "domainmetadatabot", "crawler"],
   ["webatlabot", "webatlabot", "webatlabot", "crawler"],
   ["astraciabot", "AstraciaBot", "astraciabot", "crawler"],
+  ["sourceip-sweep", "SourceIP-Sweep", "sourceip-sweep", "crawler"],
+  ["taktikal-scanner", "Taktikal-Scanner", "taktikal-scanner", "crawler"],
+  ["huggerhustlebot", "HuggerHustleBot", "huggerhustlebot", "crawler"],
+  ["wwwdata-bot", "wwwdata-bot", "wwwdata-bot", "crawler"],
+  ["seethestackbot", "SeeTheStackBot", "seethestackbot", "crawler"],
+  ["agentnativebot", "AgentNativeBot", "agentnativebot", "crawler"],
+  ["grapescalebot", "GrapescaleBot", "grapescalebot", "crawler"],
+  ["chattinglybot", "ChattinglyBot", "chattinglybot", "crawler"],
+  ["bizdirectorybot", "BizDirectoryBot", "bizdirectorybot", "crawler"],
+  ["softwarecompanygraphbot", "SoftwareCompanyGraphBot", "softwarecompanygraphbot", "crawler"],
   ["kaupr/", "Kaupr", "kaupr", "crawler"],
   ["stratadb-bot", "StrataDB-Bot", "stratadb-bot", "crawler"],
   ["quantcastbot", "Quantcastbot", "quantcastbot", "crawler"],
@@ -578,7 +598,7 @@ function isStaticAsset(pathname, observation) {
 
 // ../clearance-worker/src/path-signals.generated.ts
 var CRAWLER_CONTROL = new RegExp("^/(robots\\.txt|sitemap[a-z0-9_.-]*\\.xml|\\.well-known/ai\\.txt|llms\\.txt|ads\\.txt|app-ads\\.txt|security\\.txt|\\.well-known/security\\.txt)$|^/sitemaps?/([^?#]+\\.xml)?$", "i");
-var SECRET_PROBE = new RegExp("(^|/)(\\.env($|[./?])|\\.git/|\\.svn/|\\.hg/|\\.ssh/|\\.npmrc|\\.pypirc|\\.htpasswd|id_rsa|\\.aws/|\\.config/gcloud/|([a-z0-9._-]*[-_.])?credentials\\.json|([a-z0-9._-]*[-_.])?service[-_]?account\\.json|(gcp|azure)\\.json|([a-z0-9._-]*[-_.])?keys?\\.json|creds\\.json|auth\\.json|claude\\.json|\\.dev\\.vars|\\.docker/config\\.json|\\.continue/config\\.json|wp-config\\.php|bootstrap/cache/config\\.php|database\\.php|settings\\.local\\.py|storage/logs/|secrets?\\.(json|ya?ml))", "i");
+var SECRET_PROBE = new RegExp("(^|/)(\\.env($|[./?]|[-~_0-9])|\\.git/|\\.git-credentials|\\.svn/|\\.hg/|\\.ssh/|\\.npmrc|\\.pypirc|\\.htpasswd|id_rsa|\\.aws/|\\.(azure|cargo|gem)/credentials|\\.config/gcloud/|([a-z0-9._-]*[-_.])?credentials\\.json|([a-z0-9._-]*[-_.])?service[-_]?account\\.json|(gcp|azure)\\.json|([a-z0-9._-]*[-_.])?keys?\\.json|creds\\.json|auth\\.json|claude\\.json|\\.dev\\.vars|\\.docker/config\\.json|\\.continue/config\\.json|wp-config([-._](bak|backup|old|orig|save|copy|[0-9]+))*\\.(php|bak|backup|old|orig|save|swp|txt)|bootstrap/cache/config\\.php|database\\.php|settings\\.local\\.py|storage/logs/|secrets?\\.(json|ya?ml))", "i");
 function pathObservation(pathname) {
   if (!pathname.startsWith("/")) return "";
   if (SECRET_PROBE.test(pathname)) return "secret_path";
@@ -679,7 +699,10 @@ var AGENTS2 = [
   ["sbintuitionsbot", "SBIntuitionsBot", "sbintuitionsbot", "crawler"],
   ["clueweb-crawler", "ClueWeb-Crawler", "clueweb-crawler", "crawler"],
   ["icc-crawler", "ICC-Crawler", "icc-crawler", "crawler"],
+  ["mirendilbot", "MirendilBot", "mirendilbot", "crawler"],
   ["freeserpaibot", "FreeSerpAIBot", "freeserpaibot", "crawler"],
+  ["queritbot", "QueritBot", "queritbot", "crawler"],
+  ["querit-searchbot", "Querit-SearchBot", "querit-searchbot", "crawler"],
   ["aiwebindex/", "AIWebIndex", "aiwebindex", "crawler"],
   ["dulenobot", "dulenobot", "dulenobot", "crawler"],
   ["secureaibot", "SecureAIBot", "secureaibot", "crawler"],
@@ -768,6 +791,8 @@ var AGENTS2 = [
   ["deepseek-harness", "deepseek-harness", "deepseek-harness", "crawler"],
   ["agentdrivesagent/", "AgentDrivesAgent", "agentdrivesagent", "crawler"],
   ["toweyabot", "ToweyaBot", "toweyabot", "crawler"],
+  ["kyprosabot", "KyprosaBot", "kyprosabot", "crawler"],
+  ["newshuntbot", "NewsHuntBot", "newshuntbot", "crawler"],
   ["bertinabot", "BertinaBot", "bertinabot", "crawler"],
   ["aprycobot", "AprycoBot", "aprycobot", "crawler"],
   ["seekportbot", "SeekportBot", "seekportbot", "crawler"],
@@ -825,6 +850,8 @@ var AGENTS2 = [
   ["semanticscholarbot", "SemanticScholarBot", "semanticscholarbot", "crawler"],
   ["ntentbot", "NTENTbot", "ntentbot", "crawler"],
   ["geotrus/", "GEOTrus", "geotrus", "crawler"],
+  ["halobot/", "HaloBot", "halobot", "crawler"],
+  ["listiclemarketbot", "ListicleMarketBot", "listiclemarketbot", "crawler"],
   ["hypefactors.com", "Buck", "buck", "crawler"],
   ["vercatus/", "Vercatus", "vercatus", "crawler"],
   ["blexbot", "BLEXBot", "blexbot", "crawler"],
@@ -877,6 +904,8 @@ var AGENTS2 = [
   ["iisec.ac.jp", "IISEC research scanner", "iisec", "crawler"],
   ["merchantsecurityscanner", "MerchantSecurityScanner", "merchantsecurityscanner", "crawler"],
   ["tldwpbot", "TLDWPBot", "tldwpbot", "crawler"],
+  ["tldwptechbot", "TLDWPTechBot", "tldwptechbot", "crawler"],
+  ["forestengine/", "ForestEngine", "forestengine", "crawler"],
   ["bitsightbot", "BitSightBot", "bitsightbot", "crawler"],
   ["l9scan", "LeakIX", "leakix", "crawler"],
   ["modatscanner", "ModatScanner", "modatscanner", "crawler"],
@@ -946,6 +975,7 @@ var AGENTS2 = [
   ["heritrix", "Heritrix", "heritrix", "crawler"],
   ["brozzler", "Brozzler", "brozzler", "crawler"],
   ["leikibot", "Leikibot", "leikibot", "crawler"],
+  ["dvbot/", "DVbot", "dvbot", "crawler"],
   ["peer39_crawler", "Peer39", "peer39-crawler", "crawler"],
   ["qcbot/", "QUIC.cloud Bot", "qcbot", "crawler"],
   ["akkoma ", "Akkoma", "akkoma", "crawler"],
@@ -1074,6 +1104,16 @@ var AGENTS2 = [
   ["domainmetadatabot", "DomainMetaDataBot", "domainmetadatabot", "crawler"],
   ["webatlabot", "webatlabot", "webatlabot", "crawler"],
   ["astraciabot", "AstraciaBot", "astraciabot", "crawler"],
+  ["sourceip-sweep", "SourceIP-Sweep", "sourceip-sweep", "crawler"],
+  ["taktikal-scanner", "Taktikal-Scanner", "taktikal-scanner", "crawler"],
+  ["huggerhustlebot", "HuggerHustleBot", "huggerhustlebot", "crawler"],
+  ["wwwdata-bot", "wwwdata-bot", "wwwdata-bot", "crawler"],
+  ["seethestackbot", "SeeTheStackBot", "seethestackbot", "crawler"],
+  ["agentnativebot", "AgentNativeBot", "agentnativebot", "crawler"],
+  ["grapescalebot", "GrapescaleBot", "grapescalebot", "crawler"],
+  ["chattinglybot", "ChattinglyBot", "chattinglybot", "crawler"],
+  ["bizdirectorybot", "BizDirectoryBot", "bizdirectorybot", "crawler"],
+  ["softwarecompanygraphbot", "SoftwareCompanyGraphBot", "softwarecompanygraphbot", "crawler"],
   ["kaupr/", "Kaupr", "kaupr", "crawler"],
   ["stratadb-bot", "StrataDB-Bot", "stratadb-bot", "crawler"],
   ["quantcastbot", "Quantcastbot", "quantcastbot", "crawler"],
@@ -1419,6 +1459,8 @@ function navigationReferral(request, url) {
 
 // ../clearance-worker/src/web-bot-auth.ts
 var TAG = "web-bot-auth";
+var MAX_SIGNATURES = 4;
+var MAX_COMPONENTS = 32;
 async function verifyWebBotAuth(request, signedAgents) {
   const sigInput = request.headers.get("signature-input");
   const sigHeader = request.headers.get("signature");
@@ -1433,6 +1475,9 @@ async function verifyWebBotAuth(request, signedAgents) {
     members = parseSignatureInput(sigInput);
     sigs = parseSignature(sigHeader);
   } catch {
+    return { status: "invalid" };
+  }
+  if (members.filter((m) => m.params.get("tag") === TAG).length > MAX_SIGNATURES) {
     return { status: "invalid" };
   }
   let sawWebBotAuth = false;
@@ -1535,9 +1580,14 @@ function agentIdentifier(raw) {
 }
 function buildSignatureBase(request, m) {
   const url = new URL(request.url);
+  if (m.components.length > MAX_COMPONENTS) throw new Error("too many covered components");
   const lines = [];
+  const seen = /* @__PURE__ */ new Set();
   for (const c of m.components) {
-    lines.push(`${serializeComponentId(c)}: ${componentValue(request, url, c)}`);
+    const id = serializeComponentId(c);
+    if (seen.has(id)) throw new Error(`component ${id} is covered more than once`);
+    seen.add(id);
+    lines.push(`${id}: ${componentValue(request, url, c)}`);
   }
   lines.push(`"@signature-params": ${m.raw.trim()}`);
   return lines.join("\n");
@@ -2040,7 +2090,7 @@ function credentialGrants(here, paths, path) {
 var SERVICE_TOKEN_HEADER = "x-wd-service-token";
 var CLEARANCE_COOKIE = "wd_clearance";
 function decide(gate2, need, refused = []) {
-  if (gate2.graded && need && !meetsTrust(gate2.graded.trust, need)) {
+  if (gate2.graded && (!meetsTrust(gate2.graded.trust, need) || trustRank(need) > 0 && gate2.graded.browserCheckMatches === false)) {
     return { pass: false, label: "insufficient-trust" };
   }
   if (gate2.crawler && refused.length > 0) {
@@ -2067,6 +2117,7 @@ async function evaluate(request, config2, platform, onVerified) {
     return { pattern: c.pattern, refused: !promoted.pass && !refusedNow ? promoted.label : "" };
   });
   return {
+    ...refusedNow && trustRank(route.required_trust) > 0 ? { challengeMinimum: route.required_trust } : {},
     pass: actual.pass,
     label: actual.label,
     pattern,
@@ -2138,7 +2189,8 @@ async function gateChecks(request, config2, platform, covered, excepted, onVerif
   if (config2.denied_fps && config2.denied_fps.includes(claims.fp)) {
     return { pass: false, label: "revoked", crawler };
   }
-  return { pass: true, label: "valid", graded: { trust: claims.trust }, crawler };
+  const browserCheckMatches = platform.browserCheckProperty ? claims.browser_check?.property_id === platform.browserCheckProperty && claims.browser_check.origin === new URL(request.url).origin : void 0;
+  return { pass: true, label: "valid", graded: { trust: claims.trust, browserCheckMatches }, crawler };
 }
 function routeRules(config2) {
   const refusing = new Set(config2.routes);
@@ -2724,7 +2776,7 @@ function withoutClientTags(request) {
   headers.delete(VERDICT_HEADER);
   return new Request(request, { headers });
 }
-function challenge(request, apiBase, siteKey, reason = "denied") {
+function challenge(request, apiBase, siteKey, reason = "denied", check, minimum) {
   const accept = request.headers.get("accept") ?? "";
   if (request.method !== "GET" || !accept.includes("text/html")) {
     return new Response(JSON.stringify({ error: "clearance required", challenge: challengeContract(reason) }), {
@@ -2732,7 +2784,7 @@ function challenge(request, apiBase, siteKey, reason = "denied") {
       headers: { "content-type": "application/json", ...challengeHeaders(reason) }
     });
   }
-  const html = challengePage(apiBase, siteKey);
+  const html = challengePage(apiBase, siteKey, check, minimum);
   return new Response(html, {
     status: 403,
     headers: {
@@ -2743,7 +2795,63 @@ function challenge(request, apiBase, siteKey, reason = "denied") {
   });
 }
 var CHALLENGE_LOGO_URL = "https://cdn.webdecoy.com/wordpress/assets/icon-128x128.png";
-function challengePage(apiBase, siteKey) {
+function inlineJSON(value) {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+function initialReport(check, siteKey, apiBase) {
+  return `
+    function requestBrowserCheck() { return new Promise(function(resolve, reject) {
+      var tag = document.createElement('script');
+      var timer = setTimeout(function() { finish(null); }, 5000);
+      function finish(result) {
+        clearTimeout(timer);
+        if (result && result.property_id === ${inlineJSON(check.property)} && result.receipt) resolve(result);
+        else reject(new Error('Browser report unavailable'));
+      }
+      tag.webdecoyInitialCheck = { fingerprint: fp, done: finish };
+      tag.src = 'https://cdn.webdecoy.com/bot-detection/v1/bot-detection.min.js';
+      tag.setAttribute('data-aid', ${inlineJSON(siteKey)});
+      tag.setAttribute('data-sid', ${inlineJSON(check.scanner)});
+      tag.setAttribute('data-endpoint', ${inlineJSON(apiBase + "/api/v1/detect/public")});
+      tag.setAttribute('data-runtime-evidence', 'true');
+      tag.onerror = function() { finish(null); };
+      document.head.appendChild(tag);
+    }); }
+    var browserCheck = await requestBrowserCheck();`;
+}
+var managedVerification = `
+      if (out && !out.granted && out.reason === 'verification_required' && out.step_up && !mintBody.managed_token) {
+        var widget = out.step_up;
+        msg.textContent = 'Complete the verification to continue.';
+        document.getElementById('spin').style.display = 'none';
+        mintBody.managed_token = await new Promise(function(resolve, reject) {
+          var script = document.createElement('script');
+          var timeout = setTimeout(fail, 240000);
+          function fail() {
+            clearTimeout(timeout);
+            reject(new Error('Verification unavailable'));
+          }
+          script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          script.onerror = fail;
+          script.onload = function() {
+            try {
+              window.turnstile.render('#wd-verification', {
+                sitekey: widget.site_key, cData: widget.binding, action: 'wd_clearance',
+                callback: function(token) { clearTimeout(timeout); resolve(token); },
+                'error-callback': fail, 'unsupported-callback': fail
+              });
+            } catch (e) { fail(); }
+          };
+          document.head.appendChild(script);
+        });
+        if (!mintBody.managed_token) throw new Error('Empty verification result');
+        msg.textContent = 'Verifying\u2026';
+        mintBody.browser_check = await requestBrowserCheck();
+        attempt = -1;
+        continue;
+      }`;
+function challengePage(apiBase, siteKey, check, minimum) {
+  const browserBase = check && apiBase === "https://in.webdecoy.com" ? "https://ingest.webdecoy.com" : apiBase;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -2773,6 +2881,7 @@ function challengePage(apiBase, siteKey) {
   <div class="spin" id="spin" aria-hidden="true"></div>
   <h1 id="challenge-title" style="font-size:1.1rem">Checking your browser</h1>
   <p id="msg" role="status" aria-live="polite" aria-atomic="true">This takes a moment and happens only once.</p>
+  ${check ? '<div id="wd-verification"></div>' : ""}
   <p class="foot">This site is protected by <a href="https://webdecoy.com" rel="noopener">WebDecoy</a>.</p>
 </main>
 <script>
@@ -2793,9 +2902,24 @@ ${DEVICE_FP_JS}
     // headless/automation environment betrays incoherence it does not spoof by
     // default (permission vs Notification state, absent navigator.languages,
     // a Chrome UA with no window.chrome). Coherent signals earn the token a
-    // 'human-likely' grade; anything off falls back to 'clean' (never blocked).
+    // 'human-likely' grade only when supported by the scored report.
+    var webdriver = null;
+    try {
+      var observed = navigator.webdriver;
+      if (typeof observed === 'boolean') webdriver = observed;
+    } catch (e) { /* the browser did not expose a reading */ }
+    if (webdriver === null) {
+      try {
+        var descriptor = typeof Navigator === 'function' &&
+          Object.getOwnPropertyDescriptor(Navigator.prototype, 'webdriver');
+        if (descriptor && typeof descriptor.get === 'function') {
+          var recovered = descriptor.get.call(navigator);
+          if (typeof recovered === 'boolean') webdriver = recovered;
+        }
+      } catch (e) { /* still unknown */ }
+    }
     var integrity = {
-      webdriver: navigator.webdriver === true,
+      webdriver: webdriver,
       headless_ua: /headless/i.test(navigator.userAgent),
       no_plugins: !(navigator.plugins && navigator.plugins.length > 0),
       no_languages: !(navigator.languages && navigator.languages.length > 0),
@@ -2804,26 +2928,29 @@ ${DEVICE_FP_JS}
       webgl_ok: webgl !== 'na',
       chrome_ua: /chrome|chromium|crios/i.test(navigator.userAgent),
       chrome_obj: (typeof window.chrome === 'object' && window.chrome !== null),
-      perm_coherent: true
+      perm_coherent: false
     };
+    // Credit only two observed, agreeing values. A hung API must not stall minting.
+    var permTimer;
     try {
-      if (navigator.permissions && navigator.permissions.query && typeof Notification !== 'undefined') {
-        var perm = await navigator.permissions.query({ name: 'notifications' });
-        // Classic headless-Chrome tell: Notification.permission is the default
-        // 'default', yet the Permissions API reports 'denied'. A real browser
-        // agrees with itself.
-        if (Notification.permission === 'default' && perm.state === 'denied') integrity.perm_coherent = false;
+      if (navigator.permissions && typeof navigator.permissions.query === 'function' && typeof Notification !== 'undefined') {
+        var perm = await Promise.race([
+          navigator.permissions.query({ name: 'notifications' }),
+          new Promise(function(resolve) { permTimer = setTimeout(function() { resolve(null); }, 500); })
+        ]);
+        var expected = Notification.permission;
+        integrity.perm_coherent = !!perm && ['default', 'granted', 'denied'].includes(expected) &&
+          perm.state === (expected === 'default' ? 'prompt' : expected);
       }
-    } catch (e) { /* permissions unsupported \u2014 leave coherent, fail open */ }
+    } catch (e) { /* unavailable evidence earns no credit */ }
+    finally { clearTimeout(permTimer); }
 
     // Device attestation (#329). On a supporting client \u2014 Apple platforms
     // today \u2014 this endpoint answers 401 with a PrivateToken challenge, the OS
     // silently obtains a token and retries, and we get back a receipt worth an
     // 'attested-human' grade. No puzzle, no interaction, nothing to see.
     //
-    // Everywhere else it fails or 401s and we move on: the absence of
-    // attestation must never cost a visitor anything, because attester
-    // coverage is thin and not their fault.
+    // Continue with the browser report when device attestation is unavailable.
     var patReceipt = '';
     try {
       // SAME-ORIGIN by way of the validator's proxy. Fetching WebDecoy directly
@@ -2841,16 +2968,18 @@ ${DEVICE_FP_JS}
       }
     } catch (e) { /* unsupported or unreachable \u2014 proceed unattested */ }
 
-    var mintBody = JSON.stringify({
-      aid: ${JSON.stringify(siteKey)},
+    ${check ? initialReport(check, siteKey, browserBase) : ""}
+    var mintBody = {
+      aid: ${inlineJSON(siteKey)},
+      ${check ? "browser_check: browserCheck," : ""}
       fp: fp,
       scope: '',
       ua: navigator.userAgent,
-      webdriver: integrity.webdriver,
+      webdriver: integrity.webdriver === true,
       headless: integrity.headless_ua,
       integrity: integrity,
       pat_receipt: patReceipt
-    });
+    };
     // Mint, retrying only when WebDecoy could not be reached (#1245): a network
     // error, a timeout, 429 or 5xx. An ANSWER of "not granted" is a refusal and
     // is never retried or bypassed.
@@ -2861,27 +2990,33 @@ ${DEVICE_FP_JS}
       try {
         var ctl = new AbortController();
         var timer = setTimeout(function () { ctl.abort(); }, 4000);
-        var res = await fetch(${JSON.stringify(apiBase)} + '/api/v1/clearance', {
+        var res = await fetch(${inlineJSON(browserBase)} + '/api/v1/clearance', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: mintBody,
+          body: JSON.stringify(mintBody),
           signal: ctl.signal
         });
         clearTimeout(timer);
         if (res.ok) out = await res.json();
       } catch (e) { out = null; }
+      ${minimum ? `if (out && out.granted && out.trust !== 'attested-human' &&
+          !(out.trust === 'human-likely' && ${inlineJSON(minimum)} === 'human-likely')) {
+        out = { granted: false };
+      }` : ""}
       if (out && out.granted && out.token) {
         document.cookie = 'wd_clearance=' + out.token +
           '; path=/; secure; samesite=lax; max-age=' + (out.expires_in || 1800);
         location.reload();
         return;
       }
+      ${check ? managedVerification : ""}
       if (out && out.granted === false) {
         document.getElementById('spin').style.display = 'none';
         msg.textContent = 'Verification did not pass. If you believe this is an error, contact the site owner.';
         return;
       }
     }
+    if (mintBody.managed_token) throw new Error('Verification incomplete');
     // WebDecoy could not mint at all. The site owner chose to let visitors
     // through in that case; the validator confirms the outage itself before it
     // signs a short pass, so this cannot be used while minting works.
@@ -2893,10 +3028,10 @@ ${DEVICE_FP_JS}
       }
     } catch (e) { /* fall through to the retry message */ }
     document.getElementById('spin').style.display = 'none';
-    msg.textContent = 'Verification could not complete. Please retry shortly.';
+    msg.textContent = 'Verification could not complete. Reload this page to try again.';
   } catch (e) {
     document.getElementById('spin').style.display = 'none';
-    msg.textContent = 'Verification could not complete. Please retry shortly.';
+    msg.textContent = 'Verification could not complete. Reload this page to try again.';
   }
 })();
 </script>
@@ -3337,7 +3472,7 @@ async function runGate(request, context, env) {
     if (verdict.pass || verdict.mode !== "enforce") {
       return forwardWithVerdict(request, context, verdict.label);
     }
-    return challenge(request, env.ingest, env.siteKey, verdict.label);
+    return challenge(request, env.ingest, env.siteKey, verdict.label, void 0, verdict.challengeMinimum);
   } catch {
     return void 0;
   }
@@ -3356,7 +3491,7 @@ async function forwardWithVerdict(request, context, verdict) {
 }
 
 // src/sensor/build.ts
-var BUILD = "netlify-8b69d0450e3e";
+var BUILD = "netlify-79f087afa48e";
 
 // src/sensor/entry.ts
 var DEFAULT_INGEST = "https://in.webdecoy.com";

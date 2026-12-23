@@ -1,3 +1,4 @@
+import { simulate, type MonitorArtifact, type Sample } from '../../clearance-worker/src/monitor-policy';
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -19,6 +20,7 @@ const VECTORS = join(__dirname, '..', '..', 'clearance-worker', 'test', 'decisio
 interface Vector {
   name: string;
   path: string;
+  method?: string;
   cookie?: string;
   headers?: Record<string, string>;
   verified_crawler?: boolean;
@@ -94,7 +96,7 @@ async function verdictFor(v: Vector, mode: 'monitor' | 'enforce'): Promise<{ lab
       return new Response('ORIGIN', { status: 200 });
     },
   };
-  const result = await handler(new Request(`https://v${hosts}.example${v.path}`, { headers }), context);
+  const result = await handler(new Request(`https://v${hosts}.example${v.path}`, { headers, method: v.method }), context);
   const response = result as Response | undefined;
   const refused = response?.status === 403;
   if (refused) {
@@ -117,5 +119,19 @@ describe('the Netlify validator answers every cross-validator case the same way'
       const enforcing = await verdictFor(v, 'enforce');
       expect(enforcing.refused).toBe(v.want.refuses_in_enforce);
     });
+  }
+});
+
+describe('offline monitor artifact (#2225)', () => {
+  const vectors = JSON.parse(readFileSync(join(__dirname, '../../clearance-worker/test/decision-vectors.json'), 'utf8')).monitor as {
+    artifact: MonitorArtifact;
+    cases: { sample: Sample; want: unknown }[];
+  };
+  it('rejects stale schemas', () => {
+    const s = vectors.cases[0].sample;
+    expect(simulate({ ...vectors.artifact, version: 2 }, s)?.reason).toBe('unsupported');
+  });
+  for (const [i, v] of vectors.cases.entries()) {
+    it(`replays sample ${i}`, () => expect(simulate(vectors.artifact, v.sample)).toEqual(v.want));
   }
 });
